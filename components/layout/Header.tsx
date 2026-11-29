@@ -23,30 +23,30 @@ export default function Header() {
   return (
     <>
       <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-xs border-b border-outline-variant/20">
-        <div className="h-16 px-4 max-w-7xl mx-auto flex items-center justify-between">
+        <div className="h-16 px-4 max-w-7xl mx-auto flex items-center justify-between gap-2">
           {/* Logo & Title */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          <Link href="/" className="flex items-center gap-2.5 group min-w-0">
+            <div className="w-9 h-9 shrink-0 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
               <span className="material-symbols-outlined text-[22px]">eco</span>
             </div>
-            <div>
-              <span className="font-bold text-xl tracking-tight text-on-surface">
-                TROPIS 
+            <div className="min-w-0">
+              <span className="font-bold text-xl tracking-tight text-on-surface leading-tight block">
+                TROPIS
               </span>
-              <span className="text-xs text-primary font-semibold block -mt-1">
+              <span className="hidden sm:block text-xs text-primary font-semibold -mt-0.5 truncate">
                 Transformasi Rantai Persampahan
               </span>
             </div>
           </Link>
 
           {/* Action Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle />
 
             {/* Notifications Link */}
             <Link
               href="/notifikasi"
-              className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors relative"
+              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors relative"
               aria-label="Notifikasi"
             >
               <span className="material-symbols-outlined text-on-surface-variant">
@@ -63,7 +63,7 @@ export default function Header() {
             {!loading && !user && (
               <Link
                 href="/login"
-                className="px-3.5 py-2 rounded-full bg-primary text-on-primary text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors"
+                className="px-3.5 py-2 rounded-full bg-primary text-on-primary text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center leading-none"
               >
                 Login
               </Link>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import PasswordInput from '@/components/ui/PasswordInput';
 import { useAuth } from '@/context/AuthContext';
 
 export default function AdminLoginPage() {
@@ -66,12 +67,12 @@ export default function AdminLoginPage() {
             <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">
               Kata Sandi *
             </label>
-            <input
-              type="password"
+            <PasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+              autoComplete="current-password"
+              inputClassName="pl-4 py-3 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
 

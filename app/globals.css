@@ -126,3 +126,9 @@
 .animate-bounce-subtle {
   animation: bounce-subtle 2s infinite ease-in-out;
 }
+
+/* Mencegah ikon mata ganda bawaan browser (Edge/IE) pada input password */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
