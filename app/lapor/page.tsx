@@ -225,26 +225,26 @@ export default function LaporSampahPage() {
           <button
             type="button"
             onClick={() => setJenisLaporan('Pengaduan')}
-            className={`h-10 rounded-lg text-[14px] font-medium transition-colors flex items-center justify-center gap-2 ${
+            className={`h-10 px-2 rounded-lg text-[12px] sm:text-[14px] font-medium whitespace-nowrap transition-colors flex items-center justify-center gap-1.5 ${
               jenisLaporan === 'Pengaduan'
                 ? 'bg-surface text-on-surface font-semibold border border-outline-variant'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <span className="material-symbols-outlined text-[18px]">report</span>
-            Pengaduan Sampah
+            <span className="material-symbols-outlined text-[17px] shrink-0">report</span>
+            <span>Pengaduan<span className="hidden sm:inline"> Sampah</span></span>
           </button>
           <button
             type="button"
             onClick={() => setJenisLaporan('Gotong Royong')}
-            className={`h-10 rounded-lg text-[14px] font-medium transition-colors flex items-center justify-center gap-2 ${
+            className={`h-10 px-2 rounded-lg text-[12px] sm:text-[14px] font-medium whitespace-nowrap transition-colors flex items-center justify-center gap-1.5 ${
               jenisLaporan === 'Gotong Royong'
                 ? 'bg-surface text-on-surface font-semibold border border-outline-variant'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <span className="material-symbols-outlined text-[18px]">groups</span>
-            Gotong Royong
+            <span className="material-symbols-outlined text-[17px] shrink-0">groups</span>
+            <span>Gotong Royong</span>
           </button>
         </div>
 
@@ -542,7 +542,7 @@ export default function LaporSampahPage() {
                     key={level}
                     type="button"
                     onClick={() => setUrgensi(level)}
-                    className={`h-11 px-3 rounded-lg text-[14px] font-medium transition-colors border text-center ${
+                    className={`h-11 px-2 sm:px-3 rounded-lg text-[13px] sm:text-[14px] font-medium whitespace-nowrap transition-colors border text-center ${
                       urgensi === level
                         ? level === 'Kritis'
                           ? 'bg-error text-on-error border-error'

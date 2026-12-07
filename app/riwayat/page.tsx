@@ -335,27 +335,27 @@ export default function RiwayatLaporanPage() {
                   </span>{' '}
                   dari <span className="num font-semibold text-on-surface">{filteredReports.length}</span> laporan
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safePage <= 1}
-                    className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                    className="btn-step h-9 px-2.5 sm:px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[12px] sm:text-[13px] font-medium inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
                   >
-                    <span className="material-symbols-outlined text-[17px]">chevron_left</span>
+                    <span className="material-symbols-outlined text-[16px]">chevron_left</span>
                     Sebelumnya
                   </button>
-                  <span className="num text-[13px] font-medium text-on-surface px-2">
+                  <span className="num text-[12px] sm:text-[13px] font-medium text-on-surface px-1.5 whitespace-nowrap">
                     {safePage} / {totalPages}
                   </span>
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safePage >= totalPages}
-                    className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                    className="btn-step h-9 px-2.5 sm:px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[12px] sm:text-[13px] font-medium inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
                   >
                     Berikutnya
-                    <span className="material-symbols-outlined text-[17px]">chevron_right</span>
+                    <span className="material-symbols-outlined text-[16px]">chevron_right</span>
                   </button>
                 </div>
               </div>

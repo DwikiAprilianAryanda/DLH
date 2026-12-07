@@ -121,24 +121,30 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Live Civic Metric Strip — 1px hairlines, tabular-nums, zero fluff */}
+            {/* Live Civic Metric Strip — 1px hairlines, tabular-nums, single-line labels */}
             <div className="lg:col-span-5 hero-enter-delay-2">
               <div className="grid grid-cols-3 border border-outline-variant rounded-xl bg-surface divide-x divide-outline-variant">
-                <div className="p-4 sm:p-5">
-                  <p className="text-[13px] text-on-surface-variant font-medium">Laporan aktif</p>
-                  <p className="num text-[26px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
+                <div className="p-3 sm:p-5 min-w-0">
+                  <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+                    Laporan aktif
+                  </p>
+                  <p className="num text-[22px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
                     {activeReportsCount}
                   </p>
                 </div>
-                <div className="p-4 sm:p-5">
-                  <p className="text-[13px] text-on-surface-variant font-medium">Ditangani</p>
-                  <p className="num text-[26px] sm:text-[30px] font-semibold text-primary mt-1 leading-none">
+                <div className="p-3 sm:p-5 min-w-0">
+                  <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+                    Ditangani
+                  </p>
+                  <p className="num text-[22px] sm:text-[30px] font-semibold text-primary mt-1 leading-none">
                     {cleanedCount}
                   </p>
                 </div>
-                <div className="p-4 sm:p-5">
-                  <p className="text-[13px] text-on-surface-variant font-medium">Titik TPS</p>
-                  <p className="num text-[26px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
+                <div className="p-3 sm:p-5 min-w-0">
+                  <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+                    Titik TPS
+                  </p>
+                  <p className="num text-[22px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
                     {tpsList.length}
                   </p>
                 </div>
@@ -151,10 +157,10 @@ export default function Home() {
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: TPS Terdekat */}
           <div className="lg:col-span-5 min-w-0 space-y-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[20px] font-semibold text-on-surface">TPS terdekat</h2>
-              <Link href="/peta" className="text-[14px] font-medium text-primary hover:underline">
-                Buka peta lengkap
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-on-surface whitespace-nowrap">TPS terdekat</h2>
+              <Link href="/peta" className="text-[13px] sm:text-[14px] font-medium text-primary hover:underline whitespace-nowrap shrink-0">
+                Buka peta
               </Link>
             </div>
 
@@ -251,16 +257,16 @@ export default function Home() {
 
           {/* Right Column: Recent Public Reports — Horizontal swipe on mobile, 2x2 Paginated Grid on Desktop */}
           <div className="lg:col-span-7 min-w-0 space-y-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <div className="flex items-baseline gap-2.5">
-                <h2 className="text-[20px] font-semibold text-on-surface">Laporan terbaru warga</h2>
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-1.5 min-w-0">
+                <h2 className="text-[17px] sm:text-[20px] font-semibold text-on-surface truncate">Laporan warga</h2>
                 {approvedReports.length > 0 && (
-                  <span className="num text-[13px] text-on-surface-variant">
+                  <span className="num text-[12px] sm:text-[13px] text-on-surface-variant shrink-0">
                     ({approvedReports.length})
                   </span>
                 )}
               </div>
-              <Link href="/riwayat" className="text-[14px] font-medium text-primary hover:underline whitespace-nowrap">
+              <Link href="/riwayat" className="text-[13px] sm:text-[14px] font-medium text-primary hover:underline whitespace-nowrap shrink-0">
                 Riwayat saya
               </Link>
             </div>
@@ -310,31 +316,34 @@ export default function Home() {
                   ))}
                 </div>
 
-                {/* Pagination Bar */}
+                {/* Pagination Bar — Always single-line even on 320px Android */}
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
-                    <p className="text-[13px] text-on-surface-variant">
-                      Halaman <span className="num font-semibold text-on-surface">{safePage}</span> dari{' '}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                    <p className="text-[12px] sm:text-[13px] text-on-surface-variant whitespace-nowrap">
+                      <span className="hidden sm:inline">Halaman </span>
+                      <span className="num font-semibold text-on-surface">{safePage}</span>
+                      <span className="hidden sm:inline"> dari </span>
+                      <span className="sm:hidden"> / </span>
                       <span className="num font-semibold text-on-surface">{totalPages}</span>
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => setReportPage((p) => Math.max(1, p - 1))}
                         disabled={safePage <= 1}
-                        className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                        className="btn-step h-9 px-2.5 sm:px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[12px] sm:text-[13px] font-medium inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
                       >
-                        <span className="material-symbols-outlined text-[17px]">chevron_left</span>
+                        <span className="material-symbols-outlined text-[16px]">chevron_left</span>
                         Sebelumnya
                       </button>
                       <button
                         type="button"
                         onClick={() => setReportPage((p) => Math.min(totalPages, p + 1))}
                         disabled={safePage >= totalPages}
-                        className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                        className="btn-step h-9 px-2.5 sm:px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[12px] sm:text-[13px] font-medium inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
                       >
                         Berikutnya
-                        <span className="material-symbols-outlined text-[17px]">chevron_right</span>
+                        <span className="material-symbols-outlined text-[16px]">chevron_right</span>
                       </button>
                     </div>
                   </div>

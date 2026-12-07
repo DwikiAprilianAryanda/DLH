@@ -109,21 +109,27 @@ export default function ProfilPage() {
 
         {/* Stat Strip — 1px vertical hairlines */}
         <div className="grid grid-cols-3 bg-surface border border-outline-variant rounded-xl divide-x divide-outline-variant">
-          <div className="p-4 sm:p-5">
-            <p className="text-[13px] text-on-surface-variant font-medium">Total laporan</p>
-            <p className="num text-[24px] sm:text-[28px] font-semibold text-on-surface mt-1 leading-none">
+          <div className="p-3 sm:p-5 min-w-0">
+            <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+              Total laporan
+            </p>
+            <p className="num text-[22px] sm:text-[28px] font-semibold text-on-surface mt-1 leading-none">
               {totalLaporan}
             </p>
           </div>
-          <div className="p-4 sm:p-5">
-            <p className="text-[13px] text-on-surface-variant font-medium">Ditangani</p>
-            <p className="num text-[24px] sm:text-[28px] font-semibold text-primary mt-1 leading-none">
+          <div className="p-3 sm:p-5 min-w-0">
+            <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+              Ditangani
+            </p>
+            <p className="num text-[22px] sm:text-[28px] font-semibold text-primary mt-1 leading-none">
               {selesaiCount}
             </p>
           </div>
-          <div className="p-4 sm:p-5">
-            <p className="text-[13px] text-on-surface-variant font-medium">Sedang aktif</p>
-            <p className="num text-[24px] sm:text-[28px] font-semibold text-tertiary mt-1 leading-none">
+          <div className="p-3 sm:p-5 min-w-0">
+            <p className="text-[11px] sm:text-[13px] text-on-surface-variant font-medium whitespace-nowrap truncate">
+              Sedang aktif
+            </p>
+            <p className="num text-[22px] sm:text-[28px] font-semibold text-tertiary mt-1 leading-none">
               {aktifCount}
             </p>
           </div>

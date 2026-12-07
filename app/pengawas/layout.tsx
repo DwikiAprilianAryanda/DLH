@@ -78,7 +78,7 @@ export default function PengawasLayout({ children }: { children: React.ReactNode
           </div>
         </div>
 
-        <nav className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-2 border-t border-outline-variant/60" aria-label="Menu pengawas">
+        <nav className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center gap-2 border-t border-outline-variant/60 overflow-x-auto scrollbar-hide" aria-label="Menu pengawas">
           {MENU.map((m) => {
             const aktif = m.href === '/pengawas' ? pathname === '/pengawas' : pathname.startsWith(m.href);
             return (
@@ -86,7 +86,7 @@ export default function PengawasLayout({ children }: { children: React.ReactNode
                 key={m.href}
                 href={m.href}
                 aria-current={aktif ? 'page' : undefined}
-                className={`relative flex items-center gap-2 px-3 py-3 text-[14px] font-medium transition-colors ${
+                className={`relative flex items-center gap-1.5 sm:gap-2 px-3 py-3 text-[13px] sm:text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                   aktif
                     ? 'text-on-surface font-semibold'
                     : 'text-on-surface-variant hover:text-on-surface'

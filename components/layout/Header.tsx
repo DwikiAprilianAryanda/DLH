@@ -31,14 +31,14 @@ export default function Header() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 bg-surface border-b border-outline-variant pt-safe">
-        <div className="h-14 md:h-16 px-4 sm:px-6 max-w-6xl mx-auto flex items-center justify-between gap-4">
+        <div className="h-14 md:h-16 px-3 sm:px-6 max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Mark */}
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
             <div className="w-8 h-8 shrink-0 rounded-lg bg-primary text-on-primary flex items-center justify-center">
               <span className="material-symbols-outlined text-[19px]">eco</span>
             </div>
             <div className="min-w-0">
-              <span className="font-semibold text-[18px] tracking-tight text-on-surface leading-none block">
+              <span className="font-semibold text-[16px] sm:text-[18px] tracking-tight text-on-surface leading-none block whitespace-nowrap">
                 TROPIS
               </span>
               <span className="hidden sm:block text-[12px] text-on-surface-variant font-medium mt-0.5 truncate">
@@ -75,7 +75,7 @@ export default function Header() {
           </nav>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggle className="w-9 h-9 md:w-10 md:h-10" />
 
             <Link
@@ -93,7 +93,7 @@ export default function Header() {
             {!loading && !user && (
               <Link
                 href="/login"
-                className="btn-step h-9 md:h-10 px-4 rounded-lg bg-primary text-on-primary text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center justify-center leading-none"
+                className="btn-step h-9 md:h-10 px-3 sm:px-4 rounded-lg bg-primary text-on-primary text-[13px] sm:text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center justify-center leading-none"
               >
                 Login
               </Link>

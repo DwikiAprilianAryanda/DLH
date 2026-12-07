@@ -46,12 +46,14 @@ export default function BottomNav() {
                 <span className="absolute top-0 inset-x-3 h-[2px] bg-primary" />
               )}
               <span
-                className="material-symbols-outlined text-[22px]"
+                className="material-symbols-outlined text-[21px]"
                 style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
               >
                 {item.icon}
               </span>
-              <span className="text-[12px] leading-none">{item.label}</span>
+              <span className="text-[10.5px] sm:text-[12px] leading-none whitespace-nowrap">
+                {item.label}
+              </span>
             </Link>
           );
         })}

@@ -132,14 +132,14 @@ export default function DetailLaporanPage({
               <div className="p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`px-2.5 py-0.5 rounded-md text-[13px] font-medium ${statusBadgeClass}`}>
+                    <span className={`px-2.5 py-0.5 rounded-md text-[12px] sm:text-[13px] font-medium whitespace-nowrap ${statusBadgeClass}`}>
                       {report.status}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md text-[13px] font-medium bg-surface-container-low border border-outline-variant text-on-surface-variant">
+                    <span className="px-2.5 py-0.5 rounded-md text-[12px] sm:text-[13px] font-medium whitespace-nowrap bg-surface-container-low border border-outline-variant text-on-surface-variant">
                       Urgensi: {report.urgensi}
                     </span>
                   </div>
-                  <span className="num text-[13px] text-on-surface-variant">{formattedDate}</span>
+                  <span className="num text-[12px] sm:text-[13px] text-on-surface-variant whitespace-nowrap">{formattedDate}</span>
                 </div>
 
                 <div className="space-y-2">

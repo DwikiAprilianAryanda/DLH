@@ -108,7 +108,7 @@ export default function PetaTpsPage() {
               type="button"
               key={k}
               onClick={() => setSelectedKecamatan(k)}
-              className={`shrink-0 h-9 px-3.5 rounded-lg text-[13px] font-medium transition-colors border ${
+              className={`shrink-0 h-9 px-3 sm:px-3.5 rounded-lg text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-colors border ${
                 selectedKecamatan === k
                   ? 'bg-primary text-on-primary border-primary'
                   : 'bg-surface text-on-surface-variant border-outline-variant hover:bg-surface-container-low hover:text-on-surface'
