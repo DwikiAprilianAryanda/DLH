@@ -8,6 +8,8 @@ import { useAuth } from '@/context/AuthContext';
 import { haversineDistance } from '@/lib/geo';
 import type { TpsItem } from '@/components/map/TpsMap';
 
+const REPORTS_PER_PAGE = 4;
+
 export default function Home() {
   const { user } = useAuth();
   const { reports } = useReports();
@@ -15,6 +17,7 @@ export default function Home() {
   const [tpsList, setTpsList] = useState<TpsItem[]>([]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [gpsStatus, setGpsStatus] = useState<'idle' | 'loading' | 'granted' | 'denied'>('idle');
+  const [reportPage, setReportPage] = useState(1);
 
   useEffect(() => {
     const fetchTps = async () => {
@@ -65,7 +68,12 @@ export default function Home() {
   ).length;
   const cleanedCount = approvedReports.filter((r) => r.status === 'Ditangani').length;
 
-  const recentReports = approvedReports.slice(0, 6);
+  const totalPages = Math.max(1, Math.ceil(approvedReports.length / REPORTS_PER_PAGE));
+  const safePage = Math.min(reportPage, totalPages);
+  const paginatedReports = approvedReports.slice(
+    (safePage - 1) * REPORTS_PER_PAGE,
+    safePage * REPORTS_PER_PAGE
+  );
 
   const getStatusClass = (status: string) => {
     if (status === 'Ditangani') return 'bg-primary-container text-on-primary-container';
@@ -139,10 +147,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Main Workspace: Nearest TPS Finder + Recent Verified Reports */}
+        {/* Main Workspace: Nearest TPS Finder + Paginated Recent Reports */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: TPS Terdekat */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 min-w-0 space-y-4">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-[20px] font-semibold text-on-surface">TPS terdekat</h2>
               <Link href="/peta" className="text-[14px] font-medium text-primary hover:underline">
@@ -241,16 +249,23 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column: Recent Public Reports */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Right Column: Recent Public Reports — Horizontal swipe on mobile, 2x2 Paginated Grid on Desktop */}
+          <div className="lg:col-span-7 min-w-0 space-y-4">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[20px] font-semibold text-on-surface">Laporan terbaru warga</h2>
-              <Link href="/riwayat" className="text-[14px] font-medium text-primary hover:underline">
-                Lihat riwayat saya
+              <div className="flex items-baseline gap-2.5">
+                <h2 className="text-[20px] font-semibold text-on-surface">Laporan terbaru warga</h2>
+                {approvedReports.length > 0 && (
+                  <span className="num text-[13px] text-on-surface-variant">
+                    ({approvedReports.length})
+                  </span>
+                )}
+              </div>
+              <Link href="/riwayat" className="text-[14px] font-medium text-primary hover:underline whitespace-nowrap">
+                Riwayat saya
               </Link>
             </div>
 
-            {recentReports.length === 0 ? (
+            {approvedReports.length === 0 ? (
               <div className="bg-surface border border-outline-variant rounded-xl p-10 text-center space-y-3">
                 <p className="text-[15px] font-medium text-on-surface">Belum ada laporan terverifikasi</p>
                 <p className="text-[14px] text-on-surface-variant">
@@ -258,41 +273,73 @@ export default function Home() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {recentReports.map((report) => (
-                  <Link
-                    key={report.id}
-                    href={`/laporan/${report.id}`}
-                    className="card-interactive photo-zoom-wrap group bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col"
-                  >
-                    <div className="aspect-[16/10] w-full bg-surface-container-low overflow-hidden">
-                      <img
-                        src={report.foto_url}
-                        alt={report.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className={`px-2 py-0.5 rounded-md text-[12px] font-medium ${getStatusClass(report.status)}`}>
-                            {report.status}
-                          </span>
-                          <span className="text-[12px] text-on-surface-variant truncate">
-                            {report.kecamatan}
-                          </span>
-                        </div>
-                        <h3 className="text-[15px] font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
-                          {report.title}
-                        </h3>
-                        <p className="text-[14px] text-on-surface-variant line-clamp-2 leading-relaxed">
-                          {report.description}
-                        </p>
+              <>
+                <div className="flex sm:grid sm:grid-cols-2 gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory scrollbar-hide">
+                  {paginatedReports.map((report) => (
+                    <Link
+                      key={report.id}
+                      href={`/laporan/${report.id}`}
+                      className="card-interactive photo-zoom-wrap shrink-0 w-[82%] sm:w-auto snap-start group bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col"
+                    >
+                      <div className="aspect-[16/10] w-full bg-surface-container-low overflow-hidden">
+                        <img
+                          src={report.foto_url}
+                          alt={report.title}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className={`px-2 py-0.5 rounded-md text-[12px] font-medium ${getStatusClass(report.status)}`}>
+                              {report.status}
+                            </span>
+                            <span className="text-[12px] text-on-surface-variant truncate">
+                              {report.kecamatan}
+                            </span>
+                          </div>
+                          <h3 className="text-[15px] font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+                            {report.title}
+                          </h3>
+                          <p className="text-[14px] text-on-surface-variant line-clamp-2 leading-relaxed">
+                            {report.description}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Pagination Bar */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+                    <p className="text-[13px] text-on-surface-variant">
+                      Halaman <span className="num font-semibold text-on-surface">{safePage}</span> dari{' '}
+                      <span className="num font-semibold text-on-surface">{totalPages}</span>
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setReportPage((p) => Math.max(1, p - 1))}
+                        disabled={safePage <= 1}
+                        className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                      >
+                        <span className="material-symbols-outlined text-[17px]">chevron_left</span>
+                        Sebelumnya
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setReportPage((p) => Math.min(totalPages, p + 1))}
+                        disabled={safePage >= totalPages}
+                        className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                      >
+                        Berikutnya
+                        <span className="material-symbols-outlined text-[17px]">chevron_right</span>
+                      </button>
                     </div>
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </section>

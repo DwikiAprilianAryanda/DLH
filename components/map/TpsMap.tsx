@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { awalHariWita, formatWaktuWita } from '@/lib/waktu';
-import { useTheme } from '@/context/ThemeContext';
 
 export interface TpsItem {
   id: string;
@@ -90,11 +89,18 @@ const userIcon = L.divIcon({
   iconAnchor: [10, 10],
 });
 
+const DEFAULT_CENTER: [number, number] = [-0.5021, 117.1536];
+
 function MapRecenter({ center }: { center: [number, number] }) {
   const map = useMap();
+  const lat = center[0];
+  const lng = center[1];
   useEffect(() => {
-    map.flyTo(center, 15, { duration: 1.5 });
-  }, [center, map]);
+    const cur = map.getCenter();
+    if (Math.abs(cur.lat - lat) > 0.0005 || Math.abs(cur.lng - lng) > 0.0005) {
+      map.flyTo([lat, lng], 15, { duration: 1.0 });
+    }
+  }, [lat, lng, map]);
   return null;
 }
 
@@ -115,14 +121,9 @@ export default function TpsMap({
   userLocation,
   nearestTpsId,
   nearestTpsIds,
-  center = [-0.5021, 117.1536],
+  center = DEFAULT_CENTER,
   kebersihan,
 }: TpsMapProps) {
-  const { theme } = useTheme();
-  const tileUrl =
-    theme === 'dark'
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
   const nearIds = nearestTpsIds ?? (nearestTpsId ? [nearestTpsId] : []);
   const mapCenter = userLocation || center;
   const awalHari = awalHariWita();
@@ -145,13 +146,13 @@ export default function TpsMap({
         center={mapCenter}
         zoom={13}
         scrollWheelZoom={true}
-        className="w-full h-full rounded-xl overflow-hidden shadow-inner"
+        fadeAnimation={false}
+        className="w-full h-full rounded-xl overflow-hidden"
       >
         <MapRecenter center={mapCenter} />
         <TileLayer
-          key={theme}
-          attribution='&copy; OpenStreetMap &copy; CARTO'
-          url={tileUrl}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
         {userLocation && (

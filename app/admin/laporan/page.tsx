@@ -1,15 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { KECAMATAN_SAMARINDA, ReportItem } from '@/lib/mock-data';
 import { useReports } from '@/context/ReportContext';
 import ArmadaPicker from '@/components/admin/ArmadaPicker';
+
+const ADMIN_REPORTS_PER_PAGE = 10;
 
 export default function ManajemenLaporanAdminPage() {
   const { reports, armada, updateReportStatus, deleteReport, refreshArmada } = useReports();
   const [selectedKecamatan, setSelectedKecamatan] = useState('Semua');
   const [selectedStatus, setSelectedStatus] = useState('Semua');
   const [selectedJenis, setSelectedJenis] = useState('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedKecamatan, selectedStatus, selectedJenis, searchQuery]);
 
   const [activeReport, setActiveReport] = useState<ReportItem | null>(null);
   const [selectedArmadaId, setSelectedArmadaId] = useState('');
@@ -59,8 +67,24 @@ export default function ManajemenLaporanAdminPage() {
     if (selectedKecamatan !== 'Semua' && r.kecamatan !== selectedKecamatan) return false;
     if (selectedStatus !== 'Semua' && r.status !== selectedStatus) return false;
     if (selectedJenis !== 'Semua' && r.jenis_laporan !== selectedJenis) return false;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return (
+        r.title.toLowerCase().includes(q) ||
+        (r.user_name || '').toLowerCase().includes(q) ||
+        (r.kelurahan || '').toLowerCase().includes(q) ||
+        r.kecamatan.toLowerCase().includes(q)
+      );
+    }
     return true;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredReports.length / ADMIN_REPORTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedReports = filteredReports.slice(
+    (safePage - 1) * ADMIN_REPORTS_PER_PAGE,
+    safePage * ADMIN_REPORTS_PER_PAGE
+  );
 
   const handleKirimArmada = async () => {
     if (!activeReport) return;
@@ -232,11 +256,18 @@ export default function ManajemenLaporanAdminPage() {
         </div>
 
         {/* Filter Toolbar */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari judul, pelapor, lokasi..."
+            className="h-10 px-3.5 w-full sm:w-56 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+          />
           <select
             value={selectedJenis}
             onChange={(e) => setSelectedJenis(e.target.value)}
-            className="px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="h-10 px-3 bg-surface border border-outline-variant rounded-lg text-[13px] font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
           >
             <option value="Semua">Semua Jenis</option>
             <option value="Pengaduan">Pengaduan</option>
@@ -284,8 +315,14 @@ export default function ManajemenLaporanAdminPage() {
                 <th className="py-3.5 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-outline-variant/20 font-medium text-on-surface">
-              {filteredReports.map((report) => {
+            <tbody className="divide-y divide-outline-variant font-medium text-on-surface">
+              {paginatedReports.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-10 text-center text-[14px] text-on-surface-variant">
+                    Tidak ada laporan yang sesuai dengan filter.
+                  </td>
+                </tr>
+              ) : paginatedReports.map((report) => {
                 const isGotongRoyong = report.jenis_laporan === 'Gotong Royong';
                 const isPending = report.status === 'Menunggu Persetujuan';
 
@@ -472,6 +509,44 @@ export default function ManajemenLaporanAdminPage() {
             </tbody>
           </table>
         </div>
+
+        {/* Pagination Footer */}
+        {filteredReports.length > 0 && (
+          <div className="px-4 py-3.5 border-t border-outline-variant bg-surface-container-low/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-[13px] text-on-surface-variant">
+              Menampilkan{' '}
+              <span className="num font-semibold text-on-surface">
+                {(safePage - 1) * ADMIN_REPORTS_PER_PAGE + 1}–{Math.min(safePage * ADMIN_REPORTS_PER_PAGE, filteredReports.length)}
+              </span>{' '}
+              dari <span className="num font-semibold text-on-surface">{filteredReports.length}</span> laporan
+            </p>
+            {totalPages > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={safePage <= 1}
+                  className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <span className="material-symbols-outlined text-[17px]">chevron_left</span>
+                  Sebelumnya
+                </button>
+                <span className="num text-[13px] font-medium text-on-surface px-2">
+                  {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={safePage >= totalPages}
+                  className="btn-step h-9 px-3 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[13px] font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  Berikutnya
+                  <span className="material-symbols-outlined text-[17px]">chevron_right</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Dispatch Fleet Truck Modal */}

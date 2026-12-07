@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import { useTheme } from '@/context/ThemeContext';
 
 export const KECAMATAN_COORDINATES: Record<string, [number, number]> = {
   'Samarinda Kota': [-0.4984, 117.1472],
@@ -44,9 +43,14 @@ function MapClickHandler({ onPick }: { onPick: (lat: number, lng: number) => voi
 
 function MapRecenter({ center }: { center: [number, number] }) {
   const map = useMap();
+  const lat = center[0];
+  const lng = center[1];
   useEffect(() => {
-    map.flyTo(center, map.getZoom() < 13 ? 14 : map.getZoom(), { duration: 1 });
-  }, [center, map]);
+    const cur = map.getCenter();
+    if (Math.abs(cur.lat - lat) > 0.0005 || Math.abs(cur.lng - lng) > 0.0005) {
+      map.flyTo([lat, lng], map.getZoom() < 13 ? 14 : map.getZoom(), { duration: 0.8 });
+    }
+  }, [lat, lng, map]);
   return null;
 }
 
@@ -65,11 +69,6 @@ export default function LocationPickerMap({
   kecamatan,
   height = '260px',
 }: LocationPickerMapProps) {
-  const { theme } = useTheme();
-  const tileUrl =
-    theme === 'dark'
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
   const [isLocating, setIsLocating] = useState(false);
 
   const defaultCenter = useMemo<[number, number]>(() => {
@@ -156,14 +155,14 @@ export default function LocationPickerMap({
           center={mapCenter}
           zoom={13}
           scrollWheelZoom={true}
+          fadeAnimation={false}
           className="w-full h-full"
         >
           <MapRecenter center={mapCenter} />
           <MapClickHandler onPick={onChange} />
           <TileLayer
-            key={theme}
-            attribution='&copy; OpenStreetMap &copy; CARTO'
-            url={tileUrl}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
           {activePosition && (

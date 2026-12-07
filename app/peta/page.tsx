@@ -95,8 +95,8 @@ export default function PetaTpsPage() {
               Sebaran titik Tempat Pembuangan Sampah dan status pembersihan harian DLH.
             </p>
           </div>
-          <p className="num text-[14px] text-on-surface-variant font-medium">
-            {filteredTps.length} titik TPS{' '}
+          <p className="text-[14px] text-on-surface-variant font-medium">
+            <span className="num font-semibold text-on-surface">{filteredTps.length}</span> titik TPS{' '}
             {selectedKecamatan !== 'Semua' ? `di ${selectedKecamatan}` : 'se-Kota Samarinda'}
           </p>
         </div>
