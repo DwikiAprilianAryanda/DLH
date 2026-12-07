@@ -272,10 +272,10 @@ export default function ManajemenLaporanAdminPage() {
       </div>
 
       {/* Reports Table */}
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+      <div className="bg-surface rounded-xl border border-outline-variant overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container-low text-on-surface-variant uppercase tracking-wider font-bold border-b border-outline-variant/30">
+          <table className="w-full text-left text-[13px]">
+            <thead className="bg-surface-container-low text-on-surface-variant font-semibold border-b border-outline-variant">
               <tr>
                 <th className="py-3.5 px-4">Detail Laporan</th>
                 <th className="py-3.5 px-4">Wilayah & GPS</th>
@@ -498,7 +498,7 @@ export default function ManajemenLaporanAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Pilih Armada Siaga DLH
               </label>
               <ArmadaPicker
@@ -509,7 +509,7 @@ export default function ManajemenLaporanAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Catatan Petugas Disposisi *
               </label>
               <textarea
@@ -573,7 +573,7 @@ export default function ManajemenLaporanAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Alasan Penolakan
               </label>
               <textarea
@@ -637,7 +637,7 @@ export default function ManajemenLaporanAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Deskripsi Penyelesaian *
               </label>
               <textarea
@@ -651,7 +651,7 @@ export default function ManajemenLaporanAdminPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Foto Bukti Hasil Pembersihan *
               </label>
               {selesaiFoto ? (

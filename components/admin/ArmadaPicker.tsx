@@ -115,12 +115,12 @@ export default function ArmadaPicker({ armada, value, onChange }: ArmadaPickerPr
                   )}
                 </span>
                 {bertugas && (
-                  <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                  <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-tertiary-container text-on-tertiary-container">
                     Sedang bertugas (Terkunci)
                   </span>
                 )}
                 {perawatan && (
-                  <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/30">
+                  <span className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant">
                     Perawatan
                   </span>
                 )}

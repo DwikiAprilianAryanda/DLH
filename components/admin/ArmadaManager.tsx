@@ -28,8 +28,8 @@ const emptyForm = {
 type FormState = typeof emptyForm;
 
 const inputClass =
-  'w-full px-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30';
-const labelClass = 'block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5';
+  'w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary';
+const labelClass = 'block text-[13px] font-medium text-on-surface mb-1.5';
 
 export default function ArmadaManager() {
   const { armada, refreshArmada } = useReports();
@@ -181,34 +181,42 @@ export default function ArmadaManager() {
 
   const statusClass = (status: string) =>
     status === 'Bertugas'
-      ? 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20'
+      ? 'bg-primary-container text-on-primary-container'
       : status === 'Tersedia'
-      ? 'bg-blue-500/10 text-blue-700 border border-blue-500/20'
-      : 'bg-amber-500/10 text-amber-700 border border-amber-500/20';
+      ? 'bg-secondary-container text-on-secondary-container'
+      : 'bg-tertiary-container text-on-tertiary-container';
 
   return (
     <div className="space-y-5">
-      {/* Ringkasan Status Armada DLH */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 shadow-xs">
-          <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider block">Total Armada</span>
-          <span className="text-2xl font-bold text-on-surface">{armada.length}</span>
-          <span className="text-xs text-on-surface-variant"> unit armada DLH</span>
+      {/* Ringkasan Status Armada DLH — Unified Hairline Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 bg-surface border border-outline-variant rounded-xl divide-y lg:divide-y-0 divide-x divide-outline-variant">
+        <div className="p-4 sm:p-5">
+          <span className="text-[13px] font-medium text-on-surface-variant block">Total armada</span>
+          <p className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="num text-[28px] font-semibold text-on-surface leading-none">{armada.length}</span>
+            <span className="text-[13px] text-on-surface-variant">unit</span>
+          </p>
         </div>
-        <div className="bg-surface-container-lowest p-4 rounded-2xl border border-blue-500/30 shadow-xs">
-          <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">Tersedia (Siaga)</span>
-          <span className="text-2xl font-bold text-blue-700">{jumlahTersedia}</span>
-          <span className="text-xs text-on-surface-variant"> unit siap kirim</span>
+        <div className="p-4 sm:p-5">
+          <span className="text-[13px] font-medium text-on-surface-variant block">Tersedia (siaga)</span>
+          <p className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="num text-[28px] font-semibold text-secondary leading-none">{jumlahTersedia}</span>
+            <span className="text-[13px] text-on-surface-variant">siap kirim</span>
+          </p>
         </div>
-        <div className="bg-surface-container-lowest p-4 rounded-2xl border border-emerald-500/30 shadow-xs">
-          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Sedang Bertugas</span>
-          <span className="text-2xl font-bold text-emerald-700">{jumlahBertugas}</span>
-          <span className="text-xs text-on-surface-variant"> unit di lapangan</span>
+        <div className="p-4 sm:p-5">
+          <span className="text-[13px] font-medium text-on-surface-variant block">Sedang bertugas</span>
+          <p className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="num text-[28px] font-semibold text-primary leading-none">{jumlahBertugas}</span>
+            <span className="text-[13px] text-on-surface-variant">di lapangan</span>
+          </p>
         </div>
-        <div className="bg-surface-container-lowest p-4 rounded-2xl border border-amber-500/30 shadow-xs">
-          <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">Dalam Perawatan</span>
-          <span className="text-2xl font-bold text-amber-700">{jumlahPerawatan}</span>
-          <span className="text-xs text-on-surface-variant"> unit perbaikan teknis</span>
+        <div className="p-4 sm:p-5">
+          <span className="text-[13px] font-medium text-on-surface-variant block">Dalam perawatan</span>
+          <p className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="num text-[28px] font-semibold text-tertiary leading-none">{jumlahPerawatan}</span>
+            <span className="text-[13px] text-on-surface-variant">perbaikan</span>
+          </p>
         </div>
       </div>
 
@@ -220,12 +228,12 @@ export default function ArmadaManager() {
           value={search}
           maxLength={60}
           onChange={(e) => setSearch(e.target.value)}
-          className="px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl text-xs font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 w-64"
+          className="h-10 px-3.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 w-64"
         />
         <select
           value={filterJenis}
           onChange={(e) => setFilterJenis(e.target.value)}
-          className="px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="h-10 px-3 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
         >
           <option value="semua">Semua Jenis</option>
           {jenisOptions.map(([jenis, jumlah]) => (
@@ -237,28 +245,29 @@ export default function ArmadaManager() {
         <select
           value={filterData}
           onChange={(e) => setFilterData(e.target.value as 'semua' | 'belum')}
-          className="px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="h-10 px-3 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
         >
           <option value="semua">Semua data</option>
           <option value="belum">Hanya yang belum lengkap</option>
         </select>
-        <span className="text-[11px] text-on-surface-variant font-medium">
+        <span className="num text-[13px] text-on-surface-variant">
           {filtered.length} dari {armada.length} unit
         </span>
         <button
+          type="button"
           onClick={openCreate}
-          className="ml-auto px-4 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-xl hover:bg-primary/90 transition-all flex items-center gap-1.5 shadow-sm"
+          className="btn-step ml-auto h-10 px-4 bg-primary text-on-primary text-[14px] font-medium rounded-lg inline-flex items-center gap-1.5"
         >
-          <span className="material-symbols-outlined text-[16px]">add</span>
+          <span className="material-symbols-outlined text-[18px]">add</span>
           Tambah Armada
         </button>
       </div>
 
       {/* Tabel Armada (8 Kolom Tanpa Ritase) */}
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+      <div className="bg-surface rounded-xl border border-outline-variant overflow-hidden">
         <div className="overflow-x-auto max-h-[640px] overflow-y-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container-low text-on-surface-variant uppercase tracking-wider font-bold border-b border-outline-variant/30 sticky top-0 z-10">
+          <table className="w-full text-left text-[13px]">
+            <thead className="bg-surface-container-low text-on-surface-variant font-semibold border-b border-outline-variant sticky top-0 z-10">
               <tr>
                 <th className="py-3.5 px-4">Unit</th>
                 <th className="py-3.5 px-4">Jenis</th>

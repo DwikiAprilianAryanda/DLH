@@ -56,7 +56,7 @@ export default function Home() {
     nearestTpsList = withDistance.slice(0, 5);
   }
 
-  // Hanya tampilkan laporan yang sudah di-ACC/disetujui admin ke beranda publik
+  // Hanya tampilkan laporan yang sudah disetujui admin ke beranda publik
   const approvedReports = reports.filter(
     (r) => r.status !== 'Menunggu Persetujuan' && r.status !== 'Ditolak'
   );
@@ -65,184 +65,237 @@ export default function Home() {
   ).length;
   const cleanedCount = approvedReports.filter((r) => r.status === 'Ditangani').length;
 
-  const recentReports = approvedReports.slice(0, 5);
+  const recentReports = approvedReports.slice(0, 6);
+
+  const getStatusClass = (status: string) => {
+    if (status === 'Ditangani') return 'bg-primary-container text-on-primary-container';
+    if (status === 'Proses') return 'bg-secondary-container text-on-secondary-container';
+    if (status === 'Menunggu Persetujuan') return 'bg-tertiary-container text-on-tertiary-container';
+    if (status === 'Ditolak') return 'bg-surface-container-high text-on-surface-variant';
+    return 'bg-error-container text-on-error-container';
+  };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 md:pb-16">
       <Header />
 
-      <main className="pt-20 px-4 max-w-lg mx-auto space-y-4">
-        <div>
-          <h1 className="text-xl font-bold text-on-surface">
-            {user ? `Halo, ${user.full_name.split(' ')[0]}!` : 'Selamat Datang di EcoMap'}
-          </h1>
-          <p className="text-xs text-on-surface-variant">
-            Pantau kebersihan Samarinda bersama Dinas Lingkungan Hidup
-          </p>
-        </div>
-
-        {/* Ringkasan Laporan */}
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-error-container text-on-error-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[22px]">warning</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-on-surface-variant truncate">Laporan Aktif</p>
-              <p className="text-xl font-bold text-on-surface leading-tight">{activeReportsCount}</p>
-            </div>
-          </div>
-          <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[22px]">eco</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-on-surface-variant truncate">Sudah Dibersihkan</p>
-              <p className="text-xl font-bold text-on-surface leading-tight">{cleanedCount}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* TPS Terdekat */}
-        <div className="bg-primary text-on-primary rounded-2xl p-4 shadow-md">
-          {!userLocation ? (
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <span className="text-[10px] uppercase tracking-wider font-bold opacity-80 block">
-                  TPS Terdekat
-                </span>
-                <p className="text-xs font-medium mt-0.5">
-                  Aktifkan lokasi GPS buat lihat TPS paling dekat dari posisi kamu
-                </p>
-              </div>
-              <button
-                onClick={handleFindNearest}
-                disabled={gpsStatus === 'loading'}
-                className="shrink-0 px-3.5 py-2 rounded-full bg-white/20 hover:bg-white/30 text-xs font-bold transition-colors disabled:opacity-60 flex items-center gap-1.5"
-              >
-                <span className={`material-symbols-outlined text-[18px] ${gpsStatus === 'loading' ? 'animate-spin' : ''}`}>
-                  {gpsStatus === 'loading' ? 'progress_activity' : 'my_location'}
-                </span>
-                {gpsStatus === 'loading' ? 'Mencari...' : 'Aktifkan GPS'}
-              </button>
-            </div>
-          ) : nearestTpsList.length > 0 ? (
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-[10px] uppercase tracking-wider font-bold opacity-80 block">
-                  5 TPS Terdekat Dari Lokasi Kamu
-                </span>
+      <main id="main-content" className="pt-20 md:pt-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-10 md:space-y-14">
+        {/* Hero Section — Editorial Civic Hierarchy */}
+        <section className="pt-2 md:pt-6 pb-8 border-b border-outline-variant">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="hero-enter text-[13px] font-medium text-on-surface-variant">
+                {user
+                  ? `Halo, ${user.full_name.split(' ')[0]} · Dinas Lingkungan Hidup Kota Samarinda`
+                  : 'Dinas Lingkungan Hidup Kota Samarinda'}
+              </p>
+              <h1 className="hero-enter text-[30px] sm:text-[38px] lg:text-[44px] font-semibold text-on-surface leading-[1.12]">
+                Pelaporan sampah dan pemetaan TPS Kota Samarinda.
+              </h1>
+              <p className="hero-enter-delay-1 text-[15px] sm:text-[16px] text-on-surface-variant leading-relaxed max-w-2xl">
+                Laporkan tumpukan sampah liar langsung dengan lokasi presisi tanpa perlu akun, atau temukan titik TPS terdekat yang beroperasi di sekitar Anda.
+              </p>
+              <div className="hero-enter-delay-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <Link
+                  href="/lapor"
+                  className="btn-step h-11 px-5 rounded-lg bg-primary text-on-primary text-[14px] font-medium inline-flex items-center justify-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[19px]">add_a_photo</span>
+                  Laporkan Sampah
+                </Link>
                 <Link
                   href="/peta"
-                  className="shrink-0 px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-[11px] font-bold transition-colors"
+                  className="btn-step h-11 px-5 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface text-[14px] font-medium inline-flex items-center justify-center gap-2"
                 >
-                  Lihat Peta
+                  <span className="material-symbols-outlined text-[19px]">map</span>
+                  Lihat Peta TPS
                 </Link>
               </div>
-              <div className="space-y-1.5">
-                {nearestTpsList.map((tps, idx) => (
-                  <div
-                    key={tps.id}
-                    className="flex items-center justify-between gap-3 bg-white/10 rounded-xl px-3 py-2"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold">
-                        {idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold truncate">{tps.nama}</p>
-                        <p className="text-[10px] opacity-90 truncate">{tps.kecamatan}</p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 text-[11px] font-semibold opacity-90">
-                      {tps.distance < 1
-                        ? `${Math.round(tps.distance * 1000)} m`
-                        : `${tps.distance.toFixed(1)} km`}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
-          ) : (
-            <p className="text-xs">Nggak nemu titik TPS.</p>
-          )}
-        </div>
 
-        {/* Quick Report CTA */}
-        <Link
-          href="/lapor"
-          className="flex items-center justify-between bg-surface-container-lowest p-3.5 rounded-2xl shadow-sm border border-outline-variant/30 hover:bg-surface-container-low transition-colors"
-        >
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]">add_a_photo</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-on-surface">Lihat Sampah di Sekitar?</p>
-              <p className="text-[11px] text-on-surface-variant">Laporkan titik lokasi presisi</p>
-            </div>
-          </div>
-          <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
-        </Link>
-
-        {/* Laporan Terbaru */}
-                {/* Laporan Terbaru */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-              Laporan Terbaru
-            </h2>
-            <Link href="/riwayat" className="text-xs font-semibold text-primary hover:underline">
-              Lihat Semua
-            </Link>
-          </div>
-
-          {recentReports.length === 0 && (
-            <p className="text-xs text-on-surface-variant text-center py-6">
-              Belum ada laporan masuk.
-            </p>
-          )}
-
-            <div className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 snap-x snap-mandatory scrollbar-hide">
-            {recentReports.map((report) => (
-              <Link
-                key={report.id}
-                href={`/laporan/${report.id}`}
-                className="shrink-0 w-[88%] snap-center bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30 hover:shadow-md transition-shadow"
-              >
-                <div className="relative w-full h-56 bg-surface-container">
-                  <img
-                    src={report.foto_url}
-                    alt={report.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <span
-                    className={`absolute top-2 right-2 px-2 py-1 rounded-full text-[10px] font-bold shadow-sm ${
-                      report.status === 'Ditangani'
-                        ? 'bg-primary-container text-on-primary-container'
-                        : report.status === 'Proses'
-                        ? 'bg-secondary-container text-on-secondary-container'
-                        : report.status === 'Menunggu Persetujuan'
-                        ? 'bg-tertiary-container text-on-tertiary-container'
-                        : report.status === 'Ditolak'
-                        ? 'bg-surface-container-high text-on-surface-variant'
-                        : 'bg-error-container text-on-error-container'
-                    }`}
-                  >
-                    {report.status}
-                  </span>
-                </div>
-                <div className="p-3">
-                  <p className="text-xs font-bold text-on-surface line-clamp-1">{report.title}</p>
-                  <p className="text-[11px] text-on-surface-variant mt-0.5">{report.kecamatan}</p>
-                  <p className="text-[11px] text-on-surface-variant line-clamp-2 mt-1 leading-relaxed">
-                    {report.description}
+            {/* Live Civic Metric Strip — 1px hairlines, tabular-nums, zero fluff */}
+            <div className="lg:col-span-5 hero-enter-delay-2">
+              <div className="grid grid-cols-3 border border-outline-variant rounded-xl bg-surface divide-x divide-outline-variant">
+                <div className="p-4 sm:p-5">
+                  <p className="text-[13px] text-on-surface-variant font-medium">Laporan aktif</p>
+                  <p className="num text-[26px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
+                    {activeReportsCount}
                   </p>
                 </div>
-              </Link>
-            ))}
+                <div className="p-4 sm:p-5">
+                  <p className="text-[13px] text-on-surface-variant font-medium">Ditangani</p>
+                  <p className="num text-[26px] sm:text-[30px] font-semibold text-primary mt-1 leading-none">
+                    {cleanedCount}
+                  </p>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <p className="text-[13px] text-on-surface-variant font-medium">Titik TPS</p>
+                  <p className="num text-[26px] sm:text-[30px] font-semibold text-on-surface mt-1 leading-none">
+                    {tpsList.length}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* Main Workspace: Nearest TPS Finder + Recent Verified Reports */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: TPS Terdekat */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-[20px] font-semibold text-on-surface">TPS terdekat</h2>
+              <Link href="/peta" className="text-[14px] font-medium text-primary hover:underline">
+                Buka peta lengkap
+              </Link>
+            </div>
+
+            <div className="bg-surface border border-outline-variant rounded-xl p-5 space-y-4">
+              {!userLocation ? (
+                <div className="space-y-4">
+                  <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                    Aktifkan lokasi perangkat untuk menampilkan 5 titik Tempat Pembuangan Sampah terdekat beserta jaraknya dari posisi Anda.
+                  </p>
+                  {gpsStatus === 'denied' && (
+                    <p className="text-[13px] text-error font-medium">
+                      Akses lokasi ditolak. Izinkan akses GPS di browser lalu coba kembali.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleFindNearest}
+                    disabled={gpsStatus === 'loading'}
+                    className="btn-step w-full sm:w-auto h-11 px-4 rounded-lg border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface text-[14px] font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                  >
+                    <span className={`material-symbols-outlined text-[18px] ${gpsStatus === 'loading' ? 'animate-spin' : ''}`}>
+                      {gpsStatus === 'loading' ? 'progress_activity' : 'my_location'}
+                    </span>
+                    {gpsStatus === 'loading' ? 'Mencari lokasi...' : 'Cari TPS Terdekat'}
+                  </button>
+                </div>
+              ) : nearestTpsList.length > 0 ? (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                    <span className="text-[13px] font-medium text-on-surface-variant">
+                      5 TPS terdekat dari lokasi Anda
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleFindNearest}
+                      className="text-[13px] font-medium text-primary hover:underline"
+                    >
+                      Perbarui
+                    </button>
+                  </div>
+                  <div className="divide-y divide-outline-variant">
+                    {nearestTpsList.map((tps, idx) => (
+                      <div
+                        key={tps.id}
+                        className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`num shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-[12px] font-semibold ${
+                              idx === 0
+                                ? 'bg-primary text-on-primary'
+                                : 'bg-surface-container-low text-on-surface-variant border border-outline-variant'
+                            }`}
+                          >
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[14px] font-medium text-on-surface truncate">{tps.nama}</p>
+                            <p className="text-[13px] text-on-surface-variant truncate">{tps.kecamatan}</p>
+                          </div>
+                        </div>
+                        <span className="num shrink-0 text-[13px] font-medium text-on-surface">
+                          {tps.distance < 1
+                            ? `${Math.round(tps.distance * 1000)} m`
+                            : `${tps.distance.toFixed(1)} km`}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[14px] text-on-surface-variant">
+                  Belum ada data titik TPS di sekitar lokasi Anda.
+                </p>
+              )}
+            </div>
+
+            {/* Direct Info Box — Gotong Royong & Layanan */}
+            <div className="border-t border-outline-variant pt-4 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[14px] font-medium text-on-surface">Butuh armada untuk kerja bakti?</p>
+                <p className="text-[13px] text-on-surface-variant mt-0.5">
+                  Ajukan permohonan dukungan gotong royong melalui formulir laporan.
+                </p>
+              </div>
+              <Link
+                href="/lapor"
+                className="shrink-0 text-[14px] font-medium text-primary hover:underline whitespace-nowrap"
+              >
+                Ajukan &rarr;
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Recent Public Reports */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-[20px] font-semibold text-on-surface">Laporan terbaru warga</h2>
+              <Link href="/riwayat" className="text-[14px] font-medium text-primary hover:underline">
+                Lihat riwayat saya
+              </Link>
+            </div>
+
+            {recentReports.length === 0 ? (
+              <div className="bg-surface border border-outline-variant rounded-xl p-10 text-center space-y-3">
+                <p className="text-[15px] font-medium text-on-surface">Belum ada laporan terverifikasi</p>
+                <p className="text-[14px] text-on-surface-variant">
+                  Laporan sampah yang telah disetujui admin DLH akan tampil di sini.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {recentReports.map((report) => (
+                  <Link
+                    key={report.id}
+                    href={`/laporan/${report.id}`}
+                    className="card-interactive photo-zoom-wrap group bg-surface border border-outline-variant rounded-xl overflow-hidden flex flex-col"
+                  >
+                    <div className="aspect-[16/10] w-full bg-surface-container-low overflow-hidden">
+                      <img
+                        src={report.foto_url}
+                        alt={report.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={`px-2 py-0.5 rounded-md text-[12px] font-medium ${getStatusClass(report.status)}`}>
+                            {report.status}
+                          </span>
+                          <span className="text-[12px] text-on-surface-variant truncate">
+                            {report.kecamatan}
+                          </span>
+                        </div>
+                        <h3 className="text-[15px] font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors">
+                          {report.title}
+                        </h3>
+                        <p className="text-[14px] text-on-surface-variant line-clamp-2 leading-relaxed">
+                          {report.description}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       </main>
     </div>
   );

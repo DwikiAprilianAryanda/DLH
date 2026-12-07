@@ -287,10 +287,10 @@ export default function AdminTpsPage() {
         </button>
       </div>
 
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+      <div className="bg-surface rounded-xl border border-outline-variant overflow-hidden">
         <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container-low text-on-surface-variant uppercase tracking-wider font-bold border-b border-outline-variant/30 sticky top-0">
+          <table className="w-full text-left text-[13px]">
+            <thead className="bg-surface-container-low text-on-surface-variant font-semibold border-b border-outline-variant sticky top-0">
               <tr>
                 <th className="py-3.5 px-4">Nama TPS</th>
                 <th className="py-3.5 px-4">Kecamatan</th>
@@ -415,7 +415,7 @@ export default function AdminTpsPage() {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Nama TPS *
               </label>
               <input
@@ -428,7 +428,7 @@ export default function AdminTpsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Kecamatan *
               </label>
               <select
@@ -491,7 +491,7 @@ export default function AdminTpsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                   Bangunan
                 </label>
                 <select
@@ -505,7 +505,7 @@ export default function AdminTpsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                   Mobilitas
                 </label>
                 <select
@@ -522,7 +522,7 @@ export default function AdminTpsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                   Jumlah Bak (1 - 30)
                 </label>
                 <input
@@ -542,7 +542,7 @@ export default function AdminTpsPage() {
                 <span className="text-[10px] text-on-surface-variant mt-0.5 block">Wajar: 1 - 30 unit</span>
               </div>
               <div>
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                   Jenis
                 </label>
                 <input
@@ -558,7 +558,7 @@ export default function AdminTpsPage() {
             <div className="space-y-1">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                  <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                     Jam Buka
                   </label>
                   <input
@@ -569,7 +569,7 @@ export default function AdminTpsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                  <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                     Jam Tutup
                   </label>
                   <input
@@ -657,7 +657,7 @@ export default function AdminTpsPage() {
             <div className="space-y-1">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                  <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                     Jam Buka
                   </label>
                   <input
@@ -668,7 +668,7 @@ export default function AdminTpsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+                  <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                     Jam Tutup
                   </label>
                   <input
@@ -688,7 +688,7 @@ export default function AdminTpsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1.5">
+              <label className="block text-[13px] font-medium text-on-surface mb-1.5">
                 Terapkan ke
               </label>
               <div className="space-y-1.5">

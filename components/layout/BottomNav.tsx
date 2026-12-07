@@ -6,61 +6,52 @@ import { usePathname } from 'next/navigation';
 export default function BottomNav() {
   const pathname = usePathname();
 
-  // Hide BottomNav on admin & pengawas pages (punya navigasi sendiri)
+  // Hanya untuk portal warga di mobile; admin & pengawas punya navigasi sendiri
   if (pathname?.startsWith('/admin') || pathname?.startsWith('/pengawas')) {
     return null;
   }
 
   const navItems = [
     { href: '/', label: 'Beranda', icon: 'home' },
-    { href: '/riwayat', label: 'Laporan', icon: 'analytics' },
-    { href: '/lapor', label: 'Lapor', icon: 'add_a_photo', isFab: true },
-    { href: '/peta', label: 'Peta TPS', icon: 'location_on' },
-    { href: '/profil', label: 'Profil', icon: 'account_circle' },
+    { href: '/riwayat', label: 'Laporan', icon: 'assignment' },
+    { href: '/lapor', label: 'Lapor', icon: 'add_circle' },
+    { href: '/peta', label: 'Peta TPS', icon: 'map' },
+    { href: '/profil', label: 'Profil', icon: 'person' },
   ];
 
   return (
-    <nav className="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-xl pb-safe border-t border-outline-variant/20 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
-      <div className="flex justify-around items-center h-16 max-w-md mx-auto relative px-2">
+    <nav
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-surface border-t border-outline-variant pb-safe"
+      aria-label="Navigasi seluler"
+    >
+      <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
         {navItems.map((item) => {
-          const isActive = pathname === item.href;
-
-          if (item.isFab) {
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex flex-col items-center justify-center -mt-6"
-              >
-                <div className="w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center border-4 border-surface">
-                  <span className="material-symbols-outlined text-[28px]">
-                    {item.icon}
-                  </span>
-                </div>
-                <span className="text-[11px] font-semibold text-primary mt-0.5">
-                  {item.label}
-                </span>
-              </Link>
-            );
-          }
+          const isActive =
+            item.href === '/'
+              ? pathname === '/'
+              : pathname === item.href || pathname?.startsWith(`${item.href}/`);
 
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center min-w-[56px] py-1 transition-colors ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center min-h-[44px] gap-0.5 transition-colors ${
                 isActive
-                  ? 'text-primary font-bold'
-                  : 'text-on-surface-variant hover:text-primary font-medium'
+                  ? 'text-primary font-semibold'
+                  : 'text-on-surface-variant hover:text-on-surface font-medium'
               }`}
             >
+              {isActive && (
+                <span className="absolute top-0 inset-x-3 h-[2px] bg-primary" />
+              )}
               <span
                 className="material-symbols-outlined text-[22px]"
-                style={isActive ? { fontVariationSettings: "'FILL' 1" } : {}}
+                style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
               >
                 {item.icon}
               </span>
-              <span className="text-[11px] mt-0.5">{item.label}</span>
+              <span className="text-[12px] leading-none">{item.label}</span>
             </Link>
           );
         })}

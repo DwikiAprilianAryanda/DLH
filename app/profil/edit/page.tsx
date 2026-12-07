@@ -21,8 +21,8 @@ export default function EditProfilPage() {
     return (
       <div className="min-h-screen bg-background pb-24">
         <Header />
-        <main className="pt-20 px-4 max-w-lg mx-auto">
-          <p className="text-xs text-on-surface-variant text-center">Memuat...</p>
+        <main id="main-content" className="pt-24 px-4 sm:px-6 max-w-xl mx-auto">
+          <p className="text-[14px] text-on-surface-variant text-center py-12">Memuat...</p>
         </main>
       </div>
     );
@@ -68,121 +68,126 @@ export default function EditProfilPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 md:pb-16">
       <Header />
 
-      <main className="pt-20 px-4 max-w-lg mx-auto">
-        <div className="flex items-center gap-3 mb-5">
+      <main id="main-content" className="pt-20 md:pt-24 px-4 sm:px-6 max-w-xl mx-auto space-y-6">
+        <div className="flex items-center gap-3 pb-4 border-b border-outline-variant">
           <button
+            type="button"
             onClick={() => router.back()}
-            className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"
+            className="w-10 h-10 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low flex items-center justify-center text-on-surface shrink-0"
+            aria-label="Kembali"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
           <div>
-            <h1 className="text-xl font-bold text-on-surface">Edit Profil</h1>
-            <p className="text-xs text-on-surface-variant">
-              Perbarui informasi identitas & kontak warga
+            <h1 className="text-[22px] font-semibold text-on-surface leading-tight">Edit profil</h1>
+            <p className="text-[14px] text-on-surface-variant">
+              Perbarui data identitas dan kontak Anda.
             </p>
           </div>
         </div>
 
         {isSaved && (
-          <div className="mb-4 p-3.5 rounded-2xl bg-primary-container text-on-primary-container text-xs font-bold flex items-center gap-2">
-            <span className="material-symbols-outlined text-lg">check_circle</span>
-            Profil berhasil disimpan!
+          <div className="p-4 rounded-lg bg-primary-container text-on-primary-container text-[14px] font-medium flex items-center gap-2">
+            <span className="material-symbols-outlined text-[20px]">check_circle</span>
+            Profil berhasil disimpan.
           </div>
         )}
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
+          <div className="p-3.5 rounded-lg bg-error-container text-on-error-container text-[13px] font-medium">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 space-y-3">
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-                  Nama Lengkap *
-                </label>
-                <span className="text-[10px] text-on-surface-variant font-medium">{name.length}/50</span>
-              </div>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value.slice(0, 50))}
-                required
-                minLength={3}
-                maxLength={50}
-                className="w-full px-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">
-                Alamat Email
+        <form onSubmit={handleSubmit} className="bg-surface border border-outline-variant rounded-xl p-5 sm:p-6 space-y-5">
+          <div>
+            <div className="flex justify-between items-center mb-1.5">
+              <label htmlFor="edit-name" className="block text-[14px] font-medium text-on-surface">
+                Nama lengkap
               </label>
-              <input
-                type="email"
-                value={user.email}
-                disabled
-                className="w-full px-3 py-2.5 bg-surface-container-high border border-outline-variant/40 rounded-xl text-xs text-on-surface-variant cursor-not-allowed"
-              />
-              <p className="text-[10px] text-on-surface-variant mt-1">Email tidak bisa diubah.</p>
+              <span className="num text-[12px] text-on-surface-variant">{name.length}/50</span>
             </div>
-
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-                  Nomor Telepon / WhatsApp
-                </label>
-                <span className="text-[10px] text-on-surface-variant font-medium">{phone.length}/15</span>
-              </div>
-              <input
-                type="tel"
-                inputMode="numeric"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 15))}
-                placeholder="Contoh: 081234567890"
-                maxLength={15}
-                className="w-full px-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">
-                {user?.role === 'pengawas' ? 'Kecamatan Tugas' : 'Domisili Kecamatan *'}
-              </label>
-              <select
-                value={kecamatan}
-                onChange={(e) => setKecamatan(e.target.value)}
-                disabled={user?.role === 'pengawas'}
-                className="w-full px-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 font-medium disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {KECAMATAN_SAMARINDA.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
-              {user?.role === 'pengawas' && (
-                <p className="text-[10px] text-on-surface-variant mt-1">
-                  Kecamatan tugas ditetapkan admin DLH dan tidak bisa diubah sendiri.
-                </p>
-              )}
-            </div>
+            <input
+              id="edit-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value.slice(0, 50))}
+              required
+              minLength={3}
+              maxLength={50}
+              className="w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+            />
           </div>
 
-          <button
-            type="submit"
-            disabled={isSaving}
-            className="w-full py-3.5 bg-primary text-on-primary font-bold text-sm rounded-2xl shadow-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
-          >
-            <span className="material-symbols-outlined text-lg">save</span>
-            {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
-          </button>
+          <div>
+            <label htmlFor="edit-email" className="block text-[14px] font-medium text-on-surface mb-1.5">
+              Alamat email
+            </label>
+            <input
+              id="edit-email"
+              type="email"
+              value={user.email}
+              disabled
+              className="w-full h-11 px-3.5 bg-surface-container border border-outline-variant rounded-lg text-[15px] text-on-surface-variant cursor-not-allowed"
+            />
+            <p className="text-[13px] text-on-surface-variant mt-1">Email akun tidak dapat diubah.</p>
+          </div>
+
+          <div>
+            <div className="flex justify-between items-center mb-1.5">
+              <label htmlFor="edit-phone" className="block text-[14px] font-medium text-on-surface">
+                Nomor telepon / WhatsApp
+              </label>
+              <span className="num text-[12px] text-on-surface-variant">{phone.length}/15</span>
+            </div>
+            <input
+              id="edit-phone"
+              type="tel"
+              inputMode="numeric"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 15))}
+              placeholder="081234567890"
+              maxLength={15}
+              className="w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="edit-kecamatan" className="block text-[14px] font-medium text-on-surface mb-1.5">
+              {user.role === 'pengawas' ? 'Kecamatan tugas' : 'Domisili kecamatan'}
+            </label>
+            <select
+              id="edit-kecamatan"
+              value={kecamatan}
+              onChange={(e) => setKecamatan(e.target.value)}
+              disabled={user.role === 'pengawas'}
+              className="w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {KECAMATAN_SAMARINDA.map((k) => (
+                <option key={k} value={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+            {user.role === 'pengawas' && (
+              <p className="text-[13px] text-on-surface-variant mt-1">
+                Kecamatan tugas ditetapkan oleh admin DLH.
+              </p>
+            )}
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="submit"
+              disabled={isSaving}
+              className="btn-step w-full h-11 bg-primary text-on-primary font-medium text-[15px] rounded-lg disabled:opacity-50"
+            >
+              {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
+            </button>
+          </div>
         </form>
       </main>
     </div>

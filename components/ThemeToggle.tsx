@@ -9,11 +9,11 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     <button
       onClick={toggleTheme}
       type="button"
-      className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors bg-surface-container hover:bg-surface-container-high text-on-surface-variant ${className}`}
+      className={`w-10 h-10 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
       aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-      title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+      title={theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
     >
-      <span className="material-symbols-outlined text-[20px] transition-transform duration-300 select-none">
+      <span className="material-symbols-outlined text-[20px] select-none">
         {theme === 'dark' ? 'light_mode' : 'dark_mode'}
       </span>
     </button>

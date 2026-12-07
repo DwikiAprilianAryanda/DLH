@@ -26,45 +26,53 @@ export default function RekapTabs({
 }: RekapTabsProps) {
   const [tab, setTab] = useState<TabKey>('tps_kritis');
 
-  const tabs: { key: TabKey; label: string; icon: string }[] = [
-    { key: 'tps_kritis', label: 'Area Kritis', icon: 'warning' },
-    { key: 'laporan', label: 'Rekap Laporan Bulanan', icon: 'bar_chart' },
-    { key: 'survey', label: 'Rekap Survey Kepuasan', icon: 'reviews' },
+  const tabs: { key: TabKey; label: string }[] = [
+    { key: 'tps_kritis', label: 'Area Kritis' },
+    { key: 'laporan', label: 'Rekap Laporan Bulanan' },
+    { key: 'survey', label: 'Survei Kepuasan' },
   ];
 
   return (
-    <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 p-5">
-      <div className="flex items-center gap-3 mb-5 border-b border-outline-variant/30 pb-1">
-        <div className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto scrollbar-none">
-          {tabs.map((t) => (
-            <button
-              key={t.key}
-              onClick={() => setTab(t.key)}
-              className={`flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-                tab === t.key
-                  ? 'border-primary text-primary bg-primary/5'
-                  : 'border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[18px]">{t.icon}</span>
-              {t.label}
-            </button>
-          ))}
+    <div className="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+      <div className="px-5 pt-2 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
+          {tabs.map((t) => {
+            const active = tab === t.key;
+            return (
+              <button
+                type="button"
+                key={t.key}
+                onClick={() => setTab(t.key)}
+                className={`relative px-3 py-3 text-[14px] font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? 'text-on-surface font-semibold'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                {t.label}
+                {active && <span className="absolute bottom-0 inset-x-3 h-[2px] bg-primary" />}
+              </button>
+            );
+          })}
         </div>
-        <ExportExcelButton kecamatan={selectedKecamatan} />
+        <div className="pb-2 sm:pb-0">
+          <ExportExcelButton kecamatan={selectedKecamatan} />
+        </div>
       </div>
 
-      {tab === 'tps_kritis' && (
-        <CriticalTpsList
-          reports={reports}
-          tpsList={tpsList}
-          selectedKecamatan={selectedKecamatan}
-        />
-      )}
+      <div className="p-5">
+        {tab === 'tps_kritis' && (
+          <CriticalTpsList
+            reports={reports}
+            tpsList={tpsList}
+            selectedKecamatan={selectedKecamatan}
+          />
+        )}
 
-      {tab === 'laporan' && <MonthlyRecapChart reports={reports} />}
+        {tab === 'laporan' && <MonthlyRecapChart reports={reports} />}
 
-      {tab === 'survey' && <SurveyRecapChart surveiList={surveiList} />}
+        {tab === 'survey' && <SurveyRecapChart surveiList={surveiList} />}
+      </div>
     </div>
   );
 }

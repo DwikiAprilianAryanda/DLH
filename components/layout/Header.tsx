@@ -2,13 +2,21 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useReports } from '@/context/ReportContext';
 import ThemeToggle from '@/components/ThemeToggle';
 
+const DESKTOP_NAV = [
+  { href: '/', label: 'Beranda' },
+  { href: '/peta', label: 'Peta TPS' },
+  { href: '/lapor', label: 'Lapor Sampah' },
+  { href: '/riwayat', label: 'Laporan Saya' },
+];
+
 export default function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, loading, logout } = useAuth();
   const { notifications } = useReports();
   const hasUnread = notifications.some((n) => !n.dibaca);
@@ -22,48 +30,70 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-xs border-b border-outline-variant/20">
-        <div className="h-16 px-4 max-w-7xl mx-auto flex items-center justify-between gap-2">
-          {/* Logo & Title */}
-          <Link href="/" className="flex items-center gap-2.5 group min-w-0">
-            <div className="w-9 h-9 shrink-0 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
-              <span className="material-symbols-outlined text-[22px]">eco</span>
+      <header className="fixed top-0 inset-x-0 z-50 bg-surface border-b border-outline-variant pt-safe">
+        <div className="h-14 md:h-16 px-4 sm:px-6 max-w-6xl mx-auto flex items-center justify-between gap-4">
+          {/* Brand Mark */}
+          <Link href="/" className="flex items-center gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+              <span className="material-symbols-outlined text-[19px]">eco</span>
             </div>
             <div className="min-w-0">
-              <span className="font-bold text-xl tracking-tight text-on-surface leading-tight block">
+              <span className="font-semibold text-[18px] tracking-tight text-on-surface leading-none block">
                 TROPIS
               </span>
-              <span className="hidden sm:block text-xs text-primary font-semibold -mt-0.5 truncate">
+              <span className="hidden sm:block text-[12px] text-on-surface-variant font-medium mt-0.5 truncate">
                 Transformasi Rantai Persampahan
               </span>
             </div>
           </Link>
 
-          {/* Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <ThemeToggle />
+          {/* Desktop Navigation — plain nouns with 2px active bar */}
+          <nav className="hidden md:flex items-center gap-1 h-full" aria-label="Navigasi utama">
+            {DESKTOP_NAV.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative h-full px-3.5 inline-flex items-center text-[14px] font-medium whitespace-nowrap transition-colors ${
+                    isActive
+                      ? 'text-on-surface font-semibold'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 inset-x-3.5 h-[2px] bg-primary" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
 
-            {/* Notifications Link */}
+          {/* Right Action Controls */}
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle className="w-9 h-9 md:w-10 md:h-10" />
+
             <Link
               href="/notifikasi"
-              className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors relative"
+              className="w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low flex items-center justify-center transition-colors relative text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Notifikasi"
+              title="Notifikasi"
             >
-              <span className="material-symbols-outlined text-on-surface-variant">
-                notifications
-              </span>
-                {hasUnread && (
-                <>
-                  <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full animate-ping"></span>
-                  <span className="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
-                </>
+              <span className="material-symbols-outlined text-[20px]">notifications</span>
+              {hasUnread && (
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full" />
               )}
             </Link>
 
             {!loading && !user && (
               <Link
                 href="/login"
-                className="px-3.5 py-2 rounded-full bg-primary text-on-primary text-xs font-bold shadow-xs hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center leading-none"
+                className="btn-step h-9 md:h-10 px-4 rounded-lg bg-primary text-on-primary text-[14px] font-medium whitespace-nowrap shrink-0 inline-flex items-center justify-center leading-none"
               >
                 Login
               </Link>
@@ -74,10 +104,10 @@ export default function Header() {
                 {user.role === 'admin' && (
                   <Link
                     href="/admin"
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 hover:scale-105 active:scale-95 transition-all"
-                    title="Kembali ke Dashboard Admin DLH"
+                    className="btn-step h-9 md:h-10 px-3 rounded-lg bg-primary text-on-primary text-[13px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+                    title="Buka Dashboard Admin DLH"
                   >
-                    <span className="material-symbols-outlined text-[17px]">admin_panel_settings</span>
+                    <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
                     <span className="hidden sm:inline">Panel Admin</span>
                   </Link>
                 )}
@@ -85,17 +115,17 @@ export default function Header() {
                 {user.role === 'pengawas' && (
                   <Link
                     href="/pengawas"
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 hover:scale-105 active:scale-95 transition-all"
+                    className="btn-step h-9 md:h-10 px-3 rounded-lg bg-primary text-on-primary text-[13px] font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
                     title="Buka Panel Pengawas"
                   >
-                    <span className="material-symbols-outlined text-[17px]">fact_check</span>
+                    <span className="material-symbols-outlined text-[18px]">fact_check</span>
                     <span className="hidden sm:inline">Panel Pengawas</span>
                   </Link>
                 )}
 
                 <Link
                   href="/profil"
-                  className="w-9 h-9 rounded-full bg-primary flex items-center justify-center hover:opacity-85 transition-opacity text-on-primary shadow-xs"
+                  className="w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-lg border border-outline-variant bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors"
                   aria-label="Profil Saya"
                   title={user.full_name}
                 >
@@ -103,10 +133,11 @@ export default function Header() {
                 </Link>
 
                 <button
+                  type="button"
                   onClick={() => setShowLogoutConfirm(true)}
-                  className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant"
-                  aria-label="Logout"
-                  title="Logout"
+                  className="w-9 h-9 md:w-10 md:h-10 shrink-0 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface-variant hover:text-error flex items-center justify-center transition-colors"
+                  aria-label="Keluar"
+                  title="Keluar"
                 >
                   <span className="material-symbols-outlined text-[20px]">logout</span>
                 </button>
@@ -116,44 +147,30 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Floating Kembali ke Admin button if user is Admin on citizen pages */}
-      {!loading && user?.role === 'admin' && (
-        <aside className="fixed bottom-20 right-4 z-40">
-          <Link
-            href="/admin"
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xl border-2 border-white transition-all hover:scale-105 active:scale-95"
-          >
-            <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
-            <span>Kembali ke Admin</span>
-          </Link>
-        </aside>
-      )}
-
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
-        <div className="fixed inset-0 z-[500] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-surface-container-lowest rounded-3xl p-6 shadow-2xl border border-outline-variant/30 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-error-container text-on-error-container mx-auto flex items-center justify-center">
-              <span className="material-symbols-outlined text-2xl">logout</span>
-            </div>
-            <div>
-              <h3 className="text-base font-bold text-on-surface">Logout dari TROPIS?</h3>
-              <p className="text-xs text-on-surface-variant mt-1">
-                Anda perlu login kembali untuk mengakses fitur pelaporan sampah.
+        <div className="fixed inset-0 z-[500] bg-black/50 flex items-center justify-center p-4">
+          <div className="w-full max-w-sm bg-surface rounded-2xl p-6 border border-outline-variant space-y-5">
+            <div className="space-y-1.5">
+              <h3 className="text-[18px] font-semibold text-on-surface">Keluar dari akun TROPIS?</h3>
+              <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                Anda tetap bisa mengirim laporan sebagai warga tanpa login, tetapi perlu masuk kembali untuk melihat riwayat akun.
               </p>
             </div>
-            <div className="flex items-center gap-2 pt-2">
+            <div className="flex items-center gap-2.5 pt-1">
               <button
+                type="button"
                 onClick={() => setShowLogoutConfirm(false)}
-                className="flex-1 py-2.5 bg-surface-container text-on-surface-variant font-bold text-xs rounded-xl hover:bg-surface-container-high transition-colors"
+                className="btn-step flex-1 h-11 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low text-on-surface font-medium text-[14px]"
               >
                 Batal
               </button>
               <button
+                type="button"
                 onClick={handleConfirmLogout}
-                className="flex-1 py-2.5 bg-error text-on-error font-bold text-xs rounded-xl hover:opacity-90 transition-opacity shadow-sm"
+                className="btn-step flex-1 h-11 rounded-lg bg-error text-on-error font-medium text-[14px]"
               >
-                Ya, Logout
+                Keluar
               </button>
             </div>
           </div>

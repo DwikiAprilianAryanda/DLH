@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import PasswordInput from '@/components/ui/PasswordInput';
+import ThemeToggle from '@/components/ThemeToggle';
 import { useAuth } from '@/context/AuthContext';
 
 export default function AdminLoginPage() {
@@ -30,79 +31,95 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-background flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-surface-container-lowest rounded-3xl p-8 shadow-2xl border border-outline-variant/30 text-center space-y-6">
-        <div className="w-16 h-16 rounded-2xl bg-primary text-on-primary mx-auto flex items-center justify-center font-bold text-3xl shadow-lg">
-          <span className="material-symbols-outlined text-[36px]">admin_panel_settings</span>
-        </div>
-
-        <div>
-          <h1 className="text-2xl font-bold text-on-surface">Portal Admin DLH</h1>
-          <p className="text-xs text-on-surface-variant mt-1">
-            Dinas Lingkungan Hidup Kota Samarinda
-          </p>
-        </div>
-
-        {errorMsg && (
-          <div className="p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold text-left">
-            {errorMsg}
+    <div className="min-h-screen bg-background flex flex-col justify-between p-4 sm:p-6">
+      <div className="max-w-5xl w-full mx-auto flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span className="material-symbols-outlined text-[19px]">eco</span>
           </div>
-        )}
+          <span className="font-semibold text-[17px] text-on-surface tracking-tight">TROPIS</span>
+        </Link>
+        <ThemeToggle />
+      </div>
 
-        <form onSubmit={handleLogin} className="space-y-4 text-left">
-          <div>
-            <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">
-              Email Kedinasan *
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full px-4 py-3 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
+      <main id="main-content" className="w-full max-w-md mx-auto my-8">
+        <div className="bg-surface border border-outline-variant rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <p className="text-[13px] font-medium text-on-surface-variant">
+              Dinas Lingkungan Hidup Kota Samarinda
+            </p>
+            <h1 className="text-[24px] font-semibold text-on-surface">Portal Admin & Petugas</h1>
+            <p className="text-[14px] text-on-surface-variant">
+              Masuk dengan akun kedinasan untuk mengelola laporan, TPS, dan armada.
+            </p>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">
-              Kata Sandi *
-            </label>
-            <PasswordInput
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-              inputClassName="pl-4 py-3 bg-surface-container-low border border-outline-variant/40 rounded-xl text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
+          {errorMsg && (
+            <div className="p-3.5 rounded-lg bg-error-container text-on-error-container text-[13px] font-medium">
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div>
+              <label htmlFor="admin-email" className="block text-[14px] font-medium text-on-surface mb-1.5">
+                Email kedinasan
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="admin@dlh.samarindakota.go.id"
+                className="w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="admin-password" className="block text-[14px] font-medium text-on-surface mb-1.5">
+                Kata sandi
+              </label>
+              <PasswordInput
+                id="admin-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+                inputClassName="h-11 pl-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-step w-full h-11 bg-primary text-on-primary font-medium text-[15px] rounded-lg flex items-center justify-center gap-2 disabled:opacity-50"
+            >
+              {isSubmitting ? (
+                <>
+                  <span className="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+                  Memverifikasi...
+                </>
+              ) : (
+                'Masuk Dashboard'
+              )}
+            </button>
+          </form>
+
+          <div className="pt-4 border-t border-outline-variant text-center">
+            <Link
+              href="/"
+              className="text-[14px] font-medium text-primary hover:underline inline-flex items-center gap-1"
+            >
+              &larr; Kembali ke Portal Warga
+            </Link>
           </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-3.5 bg-primary text-on-primary font-bold text-sm rounded-xl shadow-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
-          >
-            {isSubmitting ? (
-              <>
-                <span className="material-symbols-outlined text-lg animate-spin">progress_activity</span>
-                Memverifikasi Login...
-              </>
-            ) : (
-              <>
-                <span className="material-symbols-outlined text-lg">login</span>
-                Masuk Dashboard Admin
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="pt-4 border-t border-outline-variant/30">
-          <Link
-            href="/"
-            className="text-xs font-bold text-primary hover:underline inline-flex items-center gap-1"
-          >
-            &larr; Kembali ke Portal Warga
-          </Link>
         </div>
+      </main>
+
+      <div className="text-center text-[13px] text-on-surface-variant">
+        TROPIS · Dinas Lingkungan Hidup Kota Samarinda
       </div>
     </div>
   );

@@ -2,77 +2,209 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --color-background: #f8f9ff;
-  --color-on-surface: #0b1c30;
-  --color-primary: #006b2c;
-  --color-primary-container: #00873a;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #f7fff2;
-  --color-secondary: #006c4a;
-  --color-secondary-container: #82f5c1;
-  --color-on-secondary-container: #00714e;
-  --color-tertiary: #994100;
-  --color-tertiary-container: #c05400;
-  --color-on-tertiary-container: #fffbff;
-  --color-error: #ba1a1a;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
+  /* 90–95% Neutral Civic Palette + 1 Restrained Forest Accent (tasteskill 2.5.1) */
+  --color-background: #f7f7f5;
   --color-surface: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #eff4ff;
-  --color-surface-container: #e5eeff;
-  --color-surface-container-high: #dce9ff;
-  --color-surface-variant: #d3e4fe;
-  --color-on-surface-variant: #3e4a3d;
-  --color-outline: #6e7b6c;
-  --color-outline-variant: #bdcaba;
+  --color-surface-container-low: #f0f0ec;
+  --color-surface-container: #eaeae4;
+  --color-surface-container-high: #e2e2da;
+  --color-surface-variant: #e6e6e0;
+
+  --color-on-surface: #141413;
+  --color-on-surface-variant: #595954;
+  --color-outline: #767670;
+  --color-outline-variant: #dcdcd5;
+
+  --color-primary: #0f6a3b;
+  --color-primary-container: #e3f2ea;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #0a4a29;
+
+  --color-secondary: #1e5f50;
+  --color-secondary-container: #e2efec;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #134036;
+
+  --color-tertiary: #a1520a;
+  --color-tertiary-container: #faecd8;
+  --color-on-tertiary-container: #6e3604;
+
+  --color-error: #b91c1c;
+  --color-error-container: #fde8e8;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #7f1d1d;
+
+  --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Dukungan Mode Gelap (Dark Mode) */
+/* Deep Charcoal Dark Mode — intentionally crafted surfaces, zero violet */
 .dark {
-  --color-background: #0b1320;
-  --color-on-surface: #e2e8f0;
-  --color-primary: #10b981;
-  --color-primary-container: #059669;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #ecfdf5;
-  --color-secondary: #059669;
-  --color-secondary-container: #047857;
-  --color-on-secondary-container: #d1fae5;
+  --color-background: #101110;
+  --color-surface: #161817;
+  --color-surface-container-lowest: #161817;
+  --color-surface-container-low: #1d201e;
+  --color-surface-container: #232724;
+  --color-surface-container-high: #2b302d;
+  --color-surface-variant: #252926;
+
+  --color-on-surface: #f2f2ee;
+  --color-on-surface-variant: #a1a39e;
+  --color-outline: #6c6f6a;
+  --color-outline-variant: #2e322f;
+
+  --color-primary: #22a06b;
+  --color-primary-container: #133526;
+  --color-on-primary: #091811;
+  --color-on-primary-container: #a7f3d0;
+
+  --color-secondary: #2dd4bf;
+  --color-secondary-container: #14322e;
+  --color-on-secondary: #081c1a;
+  --color-on-secondary-container: #99f6e4;
+
   --color-tertiary: #f59e0b;
-  --color-tertiary-container: #d97706;
-  --color-on-tertiary-container: #fffbeb;
-  --color-error: #ef4444;
-  --color-error-container: #7f1d1d;
-  --color-on-error-container: #fef2f2;
-  --color-surface: #121c2d;
-  --color-surface-container-lowest: #121c2d;
-  --color-surface-container-low: #182438;
-  --color-surface-container: #1e2c43;
-  --color-surface-container-high: #273752;
-  --color-surface-variant: #1a2538;
-  --color-on-surface-variant: #94a3b8;
-  --color-outline: #475569;
-  --color-outline-variant: #334155;
+  --color-tertiary-container: #3a2910;
+  --color-on-tertiary-container: #fde68a;
+
+  --color-error: #f87171;
+  --color-error-container: #3b1818;
+  --color-on-error: #1a0707;
+  --color-on-error-container: #fecaca;
+
   color-scheme: dark;
 }
 
 @layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-on-surface);
     -webkit-tap-highlight-color: transparent;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     overflow-wrap: anywhere;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
   }
 
   .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom, 1rem);
+    padding-bottom: env(safe-area-inset-bottom, 0.5rem);
   }
 
   .pt-safe {
-    padding-top: env(safe-area-inset-top, 1rem);
+    padding-top: env(safe-area-inset-top, 0rem);
+  }
+}
+
+/* Accessible Skip Link (tasteskill system.md) */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-on-surface);
+  outline-offset: 2px;
+}
+
+/* Tabular Data Numbers */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm One-Shot Hero Entrance & Hover Micro-Interactions (tasteskill motion.md) */
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: hero-enter-up 520ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: hero-enter-up 520ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.card-interactive {
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-outline);
+  }
+
+  .photo-zoom-wrap img {
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .photo-zoom-wrap:hover img {
+    transform: scale(1.025);
+  }
+
+  .btn-step {
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-step:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-step:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none !important;
+  }
+  .card-interactive,
+  .photo-zoom-wrap img,
+  .btn-step {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
@@ -81,7 +213,7 @@
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
   font-style: normal;
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
@@ -93,42 +225,60 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Leaflet Map Custom Overrides */
+/* Leaflet Map Clean Overrides (Dark tiles handled natively via CartoDB Dark Matter) */
 .leaflet-container {
   width: 100%;
   height: 100%;
   z-index: 1;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-surface-container-low);
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 4px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.dark .leaflet-tile {
-  filter: brightness(0.7) invert(1) contrast(2.2) hue-rotate(190deg) saturate(0.35) brightness(0.75);
+.leaflet-popup-tip {
+  background: var(--color-surface);
 }
 
-.dark .leaflet-popup-content-wrapper,
-.dark .leaflet-popup-tip {
-  background: #121c2d;
-  color: #e2e8f0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+.dark .leaflet-popup-content-wrapper {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-@keyframes bounce-subtle {
-  0%, 100% { transform: translate(-50%, -50%); }
-  50% { transform: translate(-50%, -60%); }
+.leaflet-control-zoom {
+  border: 1px solid var(--color-outline-variant) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: none !important;
 }
 
-.animate-bounce-subtle {
-  animation: bounce-subtle 2s infinite ease-in-out;
+.leaflet-control-zoom a {
+  background-color: var(--color-surface) !important;
+  color: var(--color-on-surface) !important;
+  border-bottom-color: var(--color-outline-variant) !important;
 }
 
-/* Mencegah ikon mata ganda bawaan browser (Edge/IE) pada input password */
+.leaflet-control-zoom a:hover {
+  background-color: var(--color-surface-container-low) !important;
+}
+
+/* Hide browser native password reveal eye to avoid duplicate icons */
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
   display: none;
+}
+
+/* Hide scrollbars cleanly where horizontal chips are used */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

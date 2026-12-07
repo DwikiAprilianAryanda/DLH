@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { KECAMATAN_SAMARINDA } from '@/lib/mock-data';
 import { useReports } from '@/context/ReportContext';
@@ -52,119 +53,139 @@ export default function AdminDashboardPage() {
     return true;
   });
 
-  // Kalkulasi TPS Kritis bulan berjalan (reset otomatis setiap awal bulan)
+  // Kalkulasi Area Kritis bulan berjalan (reset otomatis setiap awal bulan)
   const criticalTpsList = useMemo(
     () => computeCriticalTps(reports, tpsList, selectedKecamatan),
     [reports, tpsList, selectedKecamatan]
   );
   const topCritical = criticalTpsList[0];
 
+  const pendingApprovalCount = reports.filter((r) => r.status === 'Menunggu Persetujuan').length;
+  const completedCount = reports.filter((r) => r.status === 'Ditangani').length;
+  const completionRate = reports.length > 0 ? Math.round((completedCount / reports.length) * 100) : 0;
+  const activeArmadaCount = armada.filter((a) => a.status === 'Bertugas').length;
+
   return (
     <div className="space-y-6">
-      {/* Metric Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Page Filter Row */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="text-[22px] font-semibold text-on-surface leading-tight">
+            Pantauan Operasional
+          </h2>
+          <p className="text-[14px] text-on-surface-variant mt-0.5">
+            Data laporan masyarakat, status armada, dan titik area kritis Kota Samarinda.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <label htmlFor="admin-kec-filter" className="text-[13px] font-medium text-on-surface-variant whitespace-nowrap">
+            Wilayah:
+          </label>
+          <select
+            id="admin-kec-filter"
+            value={selectedKecamatan}
+            onChange={(e) => setSelectedKecamatan(e.target.value)}
+            className="h-10 px-3 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+          >
+            <option value="Semua Kecamatan">Semua Kecamatan</option>
+            {KECAMATAN_SAMARINDA.map((k) => (
+              <option key={k} value={k}>
+                {k}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Unified 4-Column Operational Metric Strip (100% real data, tabular-nums, hairline dividers) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-surface border border-outline-variant rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
         {/* Total Laporan */}
-        <div className="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/30 hover:-translate-y-0.5 transition-transform">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-              Total Laporan
-            </span>
-            <span className="material-symbols-outlined text-primary bg-primary-container/20 p-2 rounded-xl">
-              assessment
-            </span>
-          </div>
-          <div className="flex items-end justify-between">
-            <span className="text-3xl font-bold text-on-surface">{reports.length}</span>
-            <span className="text-xs font-bold text-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
-              Real-time Sync
-            </span>
+        <div className="p-5 flex flex-col justify-between gap-3">
+          <p className="text-[13px] font-medium text-on-surface-variant">Total laporan masuk</p>
+          <div>
+            <p className="num text-[32px] font-semibold text-on-surface leading-none">
+              {reports.length}
+            </p>
+            <p className="num text-[13px] text-on-surface-variant mt-2">
+              {completionRate}% selesai ditangani ({completedCount})
+            </p>
           </div>
         </div>
 
-        {/* Area Kritis (Sesuai catatan: per bulan direset & dihitung dari area terbanyak dilaporkan) */}
-        <div className="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/30 hover:-translate-y-0.5 transition-transform">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-              Area Kritis
-            </span>
-            <span className="material-symbols-outlined text-error bg-error-container/20 p-2 rounded-xl">
-              warning
-            </span>
+        {/* Menunggu Persetujuan (ACC) */}
+        <div className="p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[13px] font-medium text-on-surface-variant">Menunggu persetujuan</p>
+            <Link href="/admin/laporan" className="text-[13px] font-medium text-primary hover:underline">
+              Tinjau &rarr;
+            </Link>
           </div>
-          <div className="flex items-end justify-between">
-            <div className="min-w-0 pr-2">
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-3xl font-bold text-error">
-                  {topCritical ? topCritical.reportCount : 0}
-                </span>
-                <span className="text-[11px] font-semibold text-on-surface-variant">
-                  Laporan Bln Ini
-                </span>
-              </div>
-              <p className="text-xs font-bold text-on-surface truncate mt-0.5" title={topCritical?.tps.nama}>
-                {topCritical ? topCritical.tps.nama : 'Semua Terkendali'}
-              </p>
+          <div>
+            <p
+              className={`num text-[32px] font-semibold leading-none ${
+                pendingApprovalCount > 0 ? 'text-tertiary' : 'text-on-surface'
+              }`}
+            >
+              {pendingApprovalCount}
+            </p>
+            <p className="text-[13px] text-on-surface-variant mt-2">
+              {pendingApprovalCount > 0 ? 'Perlu verifikasi admin' : 'Semua laporan telah ditinjau'}
+            </p>
+          </div>
+        </div>
+
+        {/* Area Kritis Bulan Ini */}
+        <div className="p-5 flex flex-col justify-between gap-3">
+          <p className="text-[13px] font-medium text-on-surface-variant">Area kritis bulan ini</p>
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-2">
+              <span className="num text-[32px] font-semibold text-error leading-none">
+                {topCritical ? topCritical.reportCount : 0}
+              </span>
+              <span className="text-[13px] text-on-surface-variant">laporan</span>
             </div>
-            <span className="text-[10px] font-bold text-error bg-error-container/20 px-2 py-0.5 rounded-full shrink-0">
-              Reset Bulanan
-            </span>
+            <p
+              className="text-[13px] font-medium text-on-surface truncate mt-2"
+              title={topCritical?.tps.nama}
+            >
+              {topCritical ? topCritical.tps.nama : 'Semua area terkendali'}
+            </p>
           </div>
         </div>
 
-        {/* Armada Aktif */}
-        <div className="bg-primary p-5 rounded-2xl shadow-md text-on-primary hover:scale-[1.01] transition-transform">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider opacity-85">
-              Armada Kebersihan
-            </span>
-            <span className="material-symbols-outlined text-on-primary">
-              local_shipping
-            </span>
+        {/* Armada Bertugas */}
+        <div className="p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[13px] font-medium text-on-surface-variant">Armada bertugas</p>
+            <Link href="/admin/armada" className="text-[13px] font-medium text-primary hover:underline">
+              Kelola &rarr;
+            </Link>
           </div>
-          <div className="flex items-end justify-between">
-            <span className="text-3xl font-bold">
-              {armada.filter((a) => a.status === 'Bertugas').length}/{armada.length}
-            </span>
-            <span className="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">
-              Bertugas
-            </span>
-          </div>
-        </div>
-
-        {/* Waktu Respon */}
-        <div className="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border border-outline-variant/30 hover:-translate-y-0.5 transition-transform">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-              Rata-rata Waktu Respon
-            </span>
-            <span className="material-symbols-outlined text-tertiary bg-tertiary-container/20 p-2 rounded-xl">
-              timer
-            </span>
-          </div>
-          <div className="flex items-end justify-between">
-            <span className="text-3xl font-bold text-on-surface">1j 45m</span>
-            <span className="text-xs font-bold text-primary bg-primary-container/20 px-2 py-0.5 rounded-full">
-              -15m avg
-            </span>
+          <div>
+            <p className="num text-[32px] font-semibold text-primary leading-none">
+              {activeArmadaCount}
+              <span className="text-[18px] text-on-surface-variant font-normal">/{armada.length}</span>
+            </p>
+            <p className="num text-[13px] text-on-surface-variant mt-2">
+              {armada.filter((a) => a.status === 'Tersedia').length} unit tersedia di pool
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Portal Resmi Cartrack Fleet Management */}
-      <div className="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/30 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[24px]">satellite_alt</span>
+      {/* Portal Resmi Cartrack Fleet Management — Clean Horizontal Strip */}
+      <div className="bg-surface border border-outline-variant rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+          <div className="w-10 h-10 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[20px]">satellite_alt</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold text-on-surface">Portal Resmi Cartrack Fleet Management</h2>
-              <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                Portal Eksternal
-              </span>
-            </div>
-            <p className="text-xs text-on-surface-variant mt-0.5">
-              Akses sistem pelacakan GPS live, telematika sensor BBM, dan riwayat rute armada DLH Samarinda langsung di portal resmi Cartrack.
+          <div className="min-w-0">
+            <h3 className="text-[15px] font-semibold text-on-surface">
+              Portal Resmi Cartrack Fleet Management
+            </h3>
+            <p className="text-[14px] text-on-surface-variant mt-0.5">
+              Pantau pelacakan GPS live, telematika BBM, dan riwayat rute armada DLH Samarinda di portal resmi Cartrack.
             </p>
           </div>
         </div>
@@ -172,14 +193,14 @@ export default function AdminDashboardPage() {
           href="https://fleetweb-id.cartrack.com/login"
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 px-4 py-2.5 bg-primary text-on-primary font-bold text-xs rounded-xl shadow-xs hover:bg-primary/90 transition-all flex items-center gap-2 active:scale-95"
+          className="btn-step shrink-0 h-10 px-4 rounded-lg bg-primary text-on-primary font-medium text-[14px] inline-flex items-center gap-2 whitespace-nowrap"
         >
           <span>Buka Portal Cartrack</span>
-          <span className="material-symbols-outlined text-sm">open_in_new</span>
+          <span className="material-symbols-outlined text-[17px]">open_in_new</span>
         </a>
       </div>
 
-      {/* Rekapitulasi: TPS Kritis, Laporan Bulanan, Survey Kepuasan */}
+      {/* Rekapitulasi: Area Kritis, Laporan Bulanan, Survey Kepuasan */}
       <RekapTabs
         reports={reports}
         surveiList={surveiList}
@@ -188,25 +209,22 @@ export default function AdminDashboardPage() {
         selectedKecamatan={selectedKecamatan}
       />
 
-      {/* Peta Sebaran Laporan Sampah - Full Width */}
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 p-4 space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b border-outline-variant/30">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary text-xl">map</span>
-            <div>
-              <h2 className="text-sm font-bold text-on-surface">
-                Peta Sebaran Laporan Sampah & Heatmap Kepadatan Samarinda
-              </h2>
-              <p className="text-[11px] text-on-surface-variant">
-                Visualisasi geospasial sebaran titik pengaduan masyarakat se-Kota Samarinda
-              </p>
-            </div>
+      {/* Peta Sebaran Laporan Sampah */}
+      <div className="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-[16px] font-semibold text-on-surface">
+              Peta Sebaran Laporan Sampah
+            </h3>
+            <p className="text-[13px] text-on-surface-variant">
+              Titik pengaduan aktif dan progres penanganan di wilayah Samarinda.
+            </p>
           </div>
-          <span className="text-xs font-semibold text-primary bg-primary-container/20 px-3 py-1 rounded-full">
-            {filteredReports.length} Titik Laporan Terpantau
+          <span className="num text-[13px] font-medium text-on-surface-variant">
+            {filteredReports.filter((r) => r.status !== 'Ditolak').length} titik terpantau
           </span>
         </div>
-        <div className="h-[600px] rounded-xl overflow-hidden relative">
+        <div className="h-[540px] relative">
           <EcoMap reports={filteredReports} />
         </div>
       </div>

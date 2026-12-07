@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import PasswordInput from '@/components/ui/PasswordInput';
@@ -40,50 +41,70 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 md:pb-16">
       <Header />
-      <main className="pt-20 px-4 max-w-md mx-auto">
-        <div className="mb-6">
-          <h1 className="text-xl font-bold text-on-surface">Login</h1>
-          <p className="text-xs text-on-surface-variant">
-            Masuk untuk melapor sampah dan memantau status laporan Anda
-          </p>
+      <main id="main-content" className="pt-24 md:pt-28 px-4 sm:px-6 max-w-md mx-auto">
+        <div className="bg-surface border border-outline-variant rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="space-y-1.5">
+            <h1 className="text-[24px] font-semibold text-on-surface">Masuk ke TROPIS</h1>
+            <p className="text-[14px] text-on-surface-variant">
+              Pantau riwayat laporan sampah Anda atau akses panel petugas DLH.
+            </p>
+          </div>
+
+          {error && (
+            <div className="p-3.5 rounded-lg bg-error-container text-on-error-container text-[13px] font-medium">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="login-email" className="block text-[14px] font-medium text-on-surface mb-1.5">
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="nama@email.com"
+                className="w-full h-11 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="login-password" className="block text-[14px] font-medium text-on-surface mb-1.5">
+                Password
+              </label>
+              <PasswordInput
+                id="login-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+                inputClassName="h-11 pl-3.5 bg-surface-container-low border border-outline-variant rounded-lg text-[15px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-step w-full h-11 bg-primary text-on-primary font-medium text-[15px] rounded-lg disabled:opacity-50"
+            >
+              {isSubmitting ? 'Memverifikasi...' : 'Masuk'}
+            </button>
+
+            <p className="text-center text-[14px] text-on-surface-variant pt-1">
+              Belum punya akun?{' '}
+              <Link href="/daftar" className="text-primary font-medium hover:underline">
+                Daftar akun
+              </Link>
+            </p>
+          </form>
         </div>
-
-        {error && (
-          <div className="mb-4 p-3 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Email *</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
-              className="w-full px-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Password *</label>
-            <PasswordInput
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-              inputClassName="pl-3 py-2.5 bg-surface-container-low border border-outline-variant/40 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
-
-          <button type="submit" disabled={isSubmitting}
-            className="w-full py-3 bg-primary text-on-primary font-bold text-sm rounded-2xl shadow-md hover:bg-primary/90 transition-all disabled:opacity-50">
-            {isSubmitting ? 'Masuk...' : 'Login'}
-          </button>
-
-          <p className="text-center text-xs text-on-surface-variant">
-            Belum punya akun?{' '}
-            <a href="/daftar" className="text-primary font-bold hover:underline">Daftar di sini</a>
-          </p>
-        </form>
       </main>
     </div>
   );

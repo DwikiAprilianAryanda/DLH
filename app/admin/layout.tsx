@@ -21,7 +21,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
   }, [loading, user, isLoginPage, router]);
 
-  // Close mobile sidebar on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
@@ -33,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (loading || !user || user.role !== 'admin') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <span className="material-symbols-outlined text-primary text-4xl animate-spin">
+        <span className="material-symbols-outlined text-primary text-3xl animate-spin">
           progress_activity
         </span>
       </div>
@@ -41,60 +40,56 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   const getPageTitle = () => {
-    if (pathname === '/admin') return 'Dashboard Analitik DLH Kota Samarinda';
-    if (pathname === '/admin/laporan') return 'Manajemen Laporan & Disposisi Pengaduan';
-    if (pathname === '/admin/tps') return 'Kelola Data & Titik Lokasi TPS';
-    if (pathname === '/admin/pembersihan-tps') return 'Laporan Pembersihan TPS dari Pengawas';
-    if (pathname === '/admin/armada') return 'Data & Status Operasional Armada DLH';
-    return 'Panel Staf Admin DLH Samarinda';
+    if (pathname === '/admin') return 'Ringkasan Operasional DLH Samarinda';
+    if (pathname === '/admin/laporan') return 'Laporan Pengaduan & Disposisi';
+    if (pathname === '/admin/tps') return 'Data & Lokasi TPS';
+    if (pathname === '/admin/pembersihan-tps') return 'Laporan Pembersihan TPS';
+    if (pathname === '/admin/armada') return 'Armada Sampah DLH';
+    return 'Panel Admin DLH Samarinda';
   };
+
+  const todayLabel = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date());
 
   return (
     <div className="min-h-screen bg-background flex">
-      {/* Sidebar (Desktop Persistent & Mobile Drawer) */}
       <AdminSidebar
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
       />
 
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Responsive Header */}
-        <header className="h-16 bg-surface-container-lowest border-b border-outline-variant/30 px-4 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs sticky top-0 z-30">
+        <header className="h-16 bg-surface border-b border-outline-variant px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
-            {/* Hamburger Button for Mobile */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors shrink-0"
-              aria-label="Buka Menu Navigasi"
+              className="md:hidden w-10 h-10 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low flex items-center justify-center text-on-surface shrink-0"
+              aria-label="Buka menu navigasi"
             >
               <span className="material-symbols-outlined text-[20px]">menu</span>
             </button>
 
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="material-symbols-outlined text-primary text-xl hidden sm:inline-block">
-                shield_person
-              </span>
-              <span className="font-bold text-xs sm:text-sm text-on-surface truncate">
-                {getPageTitle()}
-              </span>
-            </div>
+            <h1 className="font-semibold text-[15px] sm:text-[16px] text-on-surface truncate">
+              {getPageTitle()}
+            </h1>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline text-[13px] text-on-surface-variant font-medium">
+              {todayLabel}
+            </span>
             <ThemeToggle />
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-bold">
-              <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-              Sistem Aktif Realtime
-            </span>
-            <span className="sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-              Aktif
-            </span>
           </div>
         </header>
 
-        {/* Main Content Area */}
-        <main className="p-4 sm:p-6 lg:p-8 flex-1">{children}</main>
+        <main id="main-content" className="p-4 sm:p-6 lg:p-8 flex-1 max-w-[1440px] w-full mx-auto">
+          {children}
+        </main>
       </div>
     </div>
   );

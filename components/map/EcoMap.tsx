@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { ReportItem } from '@/lib/mock-data';
+import { useTheme } from '@/context/ThemeContext';
 
 // Custom Map Marker Icons using Leaflet divIcon
 const createCustomMarker = (status: ReportItem['status'], urgensi: ReportItem['urgensi']) => {
@@ -67,7 +68,12 @@ export default function EcoMap({
   center = [-0.5021, 117.1536], // Default Samarinda Center
   onReportSelect,
 }: EcoMapProps) {
+  const { theme } = useTheme();
   const [mapCenter, setMapCenter] = useState<[number, number]>(center);
+  const tileUrl =
+    theme === 'dark'
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
 
   const handleCurrentLocation = () => {
     if (navigator.geolocation) {
@@ -157,10 +163,10 @@ export default function EcoMap({
         className="w-full h-full rounded-xl overflow-hidden shadow-inner"
       >
         <MapRecenter center={mapCenter} />
-        {/* Clean OpenStreetMap Tiles */}
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          key={theme}
+          attribution='&copy; OpenStreetMap &copy; CARTO'
+          url={tileUrl}
         />
 
         {positionedReports.map(({ report, position, clusterSize }) => (

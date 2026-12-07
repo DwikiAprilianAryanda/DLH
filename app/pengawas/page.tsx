@@ -77,30 +77,26 @@ export default function PengawasDashboardPage() {
 
   if (!kecamatan) {
     return (
-      <div className="bg-error-container text-on-error-container rounded-2xl p-4 text-sm font-semibold">
-        Akun ini belum punya kecamatan tugas. Hubungi admin DLH untuk mengaturnya.
+      <div className="bg-error-container text-on-error-container rounded-xl p-5 text-[14px] font-medium">
+        Akun ini belum memiliki kecamatan tugas. Hubungi admin DLH untuk mengaturnya.
       </div>
     );
   }
 
-  const kartu = [
-    { label: 'Total TPS di wilayahmu', nilai: tpsWilayah.length, icon: 'location_on', cls: 'bg-primary/10 text-primary' },
-    { label: 'Sudah bersih hari ini', nilai: jumlahBersih, icon: 'task_alt', cls: 'bg-emerald-100 text-emerald-700' },
-    { label: 'Belum dilaporkan hari ini', nilai: belumHariIni.length, icon: 'pending_actions', cls: 'bg-amber-100 text-amber-700' },
-  ];
-
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-outline-variant">
         <div>
-          <h1 className="text-xl font-bold text-on-surface">Halo, {user?.full_name}</h1>
-          <p className="text-xs text-on-surface-variant">
-            Monitoring kebersihan TPS wilayah Kecamatan {kecamatan} hari ini.
+          <h1 className="text-[24px] font-semibold text-on-surface leading-tight">
+            Halo, {user?.full_name}
+          </h1>
+          <p className="text-[14px] text-on-surface-variant mt-1">
+            Pemantauan kebersihan TPS wilayah Kecamatan {kecamatan} hari ini.
           </p>
         </div>
         <Link
           href="/pengawas/lapor"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-xs hover:bg-primary/90 active:scale-95 transition-all shadow-sm self-start sm:self-auto"
+          className="btn-step h-11 px-4 rounded-lg bg-primary text-on-primary font-medium text-[14px] inline-flex items-center justify-center gap-2 self-start sm:self-auto shrink-0"
         >
           <span className="material-symbols-outlined text-[18px]">add_a_photo</span>
           Lapor Pembersihan TPS
@@ -108,61 +104,62 @@ export default function PengawasDashboardPage() {
       </div>
 
       {error && (
-        <div className="bg-error-container text-on-error-container rounded-xl p-3 text-xs font-semibold">
+        <div className="bg-error-container text-on-error-container rounded-xl p-4 text-[14px] font-medium">
           {error}
         </div>
       )}
 
-      {/* 3 Kartu Ringkasan Wilayah Pengawas */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {kartu.map((k) => (
-          <div
-            key={k.label}
-            className="bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 shadow-2xs flex items-center gap-3"
-          >
-            <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${k.cls}`}>
-              <span className="material-symbols-outlined text-[24px]">{k.icon}</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-2xl font-bold text-on-surface leading-none">{loading ? '–' : k.nilai}</p>
-              <p className="text-[11px] text-on-surface-variant mt-1 leading-tight">{k.label}</p>
-            </div>
-          </div>
-        ))}
+      {/* Unified 3-Column Metric Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 bg-surface border border-outline-variant rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+        <div className="p-5">
+          <p className="text-[13px] font-medium text-on-surface-variant">Total TPS di wilayah Anda</p>
+          <p className="num text-[30px] font-semibold text-on-surface mt-1.5 leading-none">
+            {loading ? '–' : tpsWilayah.length}
+          </p>
+        </div>
+        <div className="p-5">
+          <p className="text-[13px] font-medium text-on-surface-variant">Sudah bersih hari ini</p>
+          <p className="num text-[30px] font-semibold text-primary mt-1.5 leading-none">
+            {loading ? '–' : jumlahBersih}
+          </p>
+        </div>
+        <div className="p-5">
+          <p className="text-[13px] font-medium text-on-surface-variant">Belum dilaporkan hari ini</p>
+          <p className="num text-[30px] font-semibold text-tertiary mt-1.5 leading-none">
+            {loading ? '–' : belumHariIni.length}
+          </p>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6 items-start">
-        {/* TPS yang belum dilaporkan bersih hari ini */}
-        <section className="space-y-3 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
+        {/* TPS Belum Dilaporkan Hari Ini */}
+        <section className="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-bold text-on-surface flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-amber-600">pending_actions</span>
-                TPS Belum Dilaporkan Hari Ini
-              </h2>
-              <p className="text-[11px] text-on-surface-variant">Patroli rutin harian untuk memastikan TPS bersih.</p>
+              <h2 className="text-[16px] font-semibold text-on-surface">TPS belum dilaporkan hari ini</h2>
+              <p className="text-[13px] text-on-surface-variant">Daftar patroli harian Kecamatan {kecamatan}.</p>
             </div>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+            <span className="num px-2.5 py-0.5 rounded-md bg-tertiary-container text-on-tertiary-container text-[12px] font-medium shrink-0">
               {belumHariIni.length} TPS
             </span>
           </div>
 
           {loading ? (
-            <div className="h-24 rounded-2xl bg-surface-container-low animate-pulse" />
+            <div className="p-6 text-[14px] text-on-surface-variant">Memuat data TPS...</div>
           ) : belumHariIni.length === 0 ? (
-            <p className="text-xs text-emerald-700 bg-emerald-50 rounded-xl p-4 text-center font-semibold">
-              Semua TPS di kecamatanmu sudah dilaporkan bersih hari ini. Kerja bagus!
-            </p>
+            <div className="p-6 text-center text-[14px] font-medium text-primary">
+              Seluruh TPS di wilayah Anda sudah dilaporkan bersih hari ini.
+            </div>
           ) : (
-            <ul className="space-y-2 max-h-[30rem] overflow-y-auto pr-1">
+            <ul className="divide-y divide-outline-variant max-h-[30rem] overflow-y-auto">
               {belumHariIni.map((t) => (
                 <li
                   key={t.id}
-                  className="bg-surface-container-low border border-outline-variant/20 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-surface-container transition-colors"
+                  className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-container-low transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-on-surface truncate">{t.nama}</p>
-                    <p className="text-[10px] text-on-surface-variant">
+                    <p className="text-[14px] font-medium text-on-surface truncate">{t.nama}</p>
+                    <p className="text-[13px] text-on-surface-variant mt-0.5">
                       {kebersihan[t.id]
                         ? `Terakhir dibersihkan ${formatWaktuWita(kebersihan[t.id])}`
                         : 'Belum pernah dilaporkan bersih'}
@@ -170,7 +167,7 @@ export default function PengawasDashboardPage() {
                   </div>
                   <Link
                     href={`/pengawas/lapor?tps=${encodeURIComponent(t.id)}`}
-                    className="shrink-0 px-3 py-1.5 bg-primary text-on-primary rounded-lg text-[11px] font-bold hover:bg-primary/90 transition-all"
+                    className="btn-step shrink-0 h-9 px-3.5 rounded-lg bg-primary text-on-primary text-[13px] font-medium inline-flex items-center"
                   >
                     Lapor Bersih
                   </Link>
@@ -180,38 +177,32 @@ export default function PengawasDashboardPage() {
           )}
         </section>
 
-        {/* Laporan Terakhir Pengawas */}
-        <section className="space-y-3 bg-surface-container-lowest border border-outline-variant/30 rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-on-surface flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-[18px] text-primary">history</span>
-              Riwayat Laporan Saya
-            </h2>
-            <Link href="/pengawas/lapor" className="text-xs font-bold text-primary hover:underline">
+        {/* Riwayat Laporan Pengawas */}
+        <section className="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
+            <h2 className="text-[16px] font-semibold text-on-surface">Riwayat laporan saya</h2>
+            <Link href="/pengawas/lapor" className="text-[13px] font-medium text-primary hover:underline">
               + Buat baru
             </Link>
           </div>
           {loading ? (
-            <div className="h-24 rounded-2xl bg-surface-container-low animate-pulse" />
+            <div className="p-6 text-[14px] text-on-surface-variant">Memuat riwayat...</div>
           ) : riwayat.length === 0 ? (
-            <p className="text-xs text-on-surface-variant bg-surface-container-low rounded-xl p-4 text-center">
+            <div className="p-6 text-center text-[14px] text-on-surface-variant">
               Belum ada riwayat laporan pembersihan TPS dari akun ini.
-            </p>
+            </div>
           ) : (
-            <ul className="space-y-2 max-h-[30rem] overflow-y-auto pr-1">
+            <ul className="divide-y divide-outline-variant max-h-[30rem] overflow-y-auto">
               {riwayat.map((r) => (
-                <li
-                  key={r.id}
-                  className="bg-surface-container-low rounded-xl px-3.5 py-2.5 text-xs border border-outline-variant/20"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-bold text-on-surface break-words">{r.tps_nama}</p>
-                    <span className="text-[10px] font-semibold text-on-surface-variant shrink-0">
+                <li key={r.id} className="px-5 py-3.5 space-y-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-[14px] font-medium text-on-surface break-words">{r.tps_nama}</p>
+                    <span className="num text-[12px] text-on-surface-variant shrink-0">
                       {formatWaktuWita(r.created_at)}
                     </span>
                   </div>
                   {r.catatan && (
-                    <p className="text-on-surface-variant mt-1 text-[11px] bg-surface-container-lowest/70 p-2 rounded-lg">
+                    <p className="text-[13px] text-on-surface-variant leading-relaxed">
                       {r.catatan}
                     </p>
                   )}

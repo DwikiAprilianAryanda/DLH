@@ -1,15 +1,21 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import Header from '@/components/layout/Header';
 import BottomNav from '@/components/layout/BottomNav';
 import { ReportProvider } from '@/context/ReportContext';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
 export const metadata: Metadata = {
-  title: 'TROPIS Transformasi Rantai Persampahan',
+  title: 'TROPIS — Pelaporan Sampah & TPS Kota Samarinda',
   description:
-    'Platform Pelaporan Sampah Warga & Dashboard Analitik Dinas Lingkungan Hidup Kota Samarinda',
+    'Platform resmi pelaporan sampah warga, pemetaan TPS, dan operasional armada Dinas Lingkungan Hidup Kota Samarinda.',
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f7f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#101110' },
+  ],
 };
 
 export default function RootLayout({
@@ -18,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-radius="soft" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -27,15 +33,18 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200"
           rel="stylesheet"
         />
       </head>
       <body className="bg-background text-on-surface antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+        <a href="#main-content" className="skip-link">
+          Loncat ke konten utama
+        </a>
         <ThemeProvider>
           <AuthProvider>
             <ReportProvider>

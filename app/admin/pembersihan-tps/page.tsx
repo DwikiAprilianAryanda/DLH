@@ -103,21 +103,21 @@ export default function AdminPembersihanTpsPage() {
   };
 
   const inputCls =
-    'px-3.5 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl text-xs font-semibold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30';
+    'h-10 px-3 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30';
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-on-surface">Laporan Pembersihan TPS</h1>
-        <p className="text-xs text-on-surface-variant">
-          Laporan pengawas kecamatan bahwa TPS sudah dibersihkan, lengkap dengan foto bukti, jam, dan tanggal.
-          Total <span className="font-bold text-primary">{total}</span> laporan sesuai filter.
+      <div className="pb-4 border-b border-outline-variant">
+        <h2 className="text-[22px] font-semibold text-on-surface leading-tight">Laporan Pembersihan TPS</h2>
+        <p className="text-[14px] text-on-surface-variant mt-1">
+          Dokumentasi pembersihan harian dari pengawas kecamatan. Total{' '}
+          <span className="num font-semibold text-on-surface">{total}</span> laporan sesuai filter.
         </p>
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <label className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">
+          <label className="block text-[13px] font-medium text-on-surface-variant mb-1">
             Kecamatan
           </label>
           <select value={kecamatan} onChange={(e) => setKecamatan(e.target.value)} className={inputCls}>
@@ -130,25 +130,26 @@ export default function AdminPembersihanTpsPage() {
           </select>
         </div>
         <div>
-          <label className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">
+          <label className="block text-[13px] font-medium text-on-surface-variant mb-1">
             Dari tanggal
           </label>
           <input type="date" value={dari} onChange={(e) => setDari(e.target.value)} className={inputCls} />
         </div>
         <div>
-          <label className="block text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">
+          <label className="block text-[13px] font-medium text-on-surface-variant mb-1">
             Sampai tanggal
           </label>
           <input type="date" value={sampai} onChange={(e) => setSampai(e.target.value)} className={inputCls} />
         </div>
         {(kecamatan !== 'Semua' || dari || sampai) && (
           <button
+            type="button"
             onClick={() => {
               setKecamatan('Semua');
               setDari('');
               setSampai('');
             }}
-            className="px-3.5 py-2 text-xs font-bold text-primary hover:underline"
+            className="h-10 px-3 text-[13px] font-medium text-primary hover:underline"
           >
             Reset filter
           </button>
@@ -156,15 +157,15 @@ export default function AdminPembersihanTpsPage() {
       </div>
 
       {error && (
-        <div className="bg-error-container text-on-error-container rounded-xl p-3 text-xs font-semibold">
+        <div className="bg-error-container text-on-error-container rounded-lg p-3.5 text-[14px] font-medium">
           {error}
         </div>
       )}
 
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden">
+      <div className="bg-surface rounded-xl border border-outline-variant overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-surface-container-low text-on-surface-variant uppercase tracking-wider font-bold border-b border-outline-variant/30">
+          <table className="w-full text-left text-[13px]">
+            <thead className="bg-surface-container-low text-on-surface-variant font-semibold border-b border-outline-variant">
               <tr>
                 <th className="py-3.5 px-4">Waktu</th>
                 <th className="py-3.5 px-4">TPS</th>

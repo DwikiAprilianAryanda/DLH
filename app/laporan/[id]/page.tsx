@@ -8,7 +8,7 @@ import { useReports } from '@/context/ReportContext';
 const EcoMap = dynamic(() => import('@/components/map/EcoMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-48 bg-surface-container-low rounded-xl flex items-center justify-center text-xs text-on-surface-variant">
+    <div className="w-full h-56 bg-surface-container-low rounded-xl flex items-center justify-center text-[14px] text-on-surface-variant">
       Memuat peta...
     </div>
   ),
@@ -28,8 +28,8 @@ export default function DetailLaporanPage({
     return (
       <div className="min-h-screen bg-background pb-24">
         <Header />
-        <main className="pt-20 px-4 max-w-lg mx-auto">
-          <p className="text-xs text-on-surface-variant text-center py-10">Memuat laporan...</p>
+        <main id="main-content" className="pt-24 px-4 sm:px-6 max-w-5xl mx-auto">
+          <p className="text-[14px] text-on-surface-variant text-center py-12">Memuat detail laporan...</p>
         </main>
       </div>
     );
@@ -39,13 +39,16 @@ export default function DetailLaporanPage({
     return (
       <div className="min-h-screen bg-background pb-24">
         <Header />
-        <main className="pt-20 px-4 max-w-lg mx-auto">
-          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 text-center space-y-3">
-            <span className="material-symbols-outlined text-3xl text-on-surface-variant">search_off</span>
-            <p className="text-sm font-bold text-on-surface">Laporan tidak ditemukan</p>
+        <main id="main-content" className="pt-24 px-4 sm:px-6 max-w-md mx-auto">
+          <div className="bg-surface border border-outline-variant rounded-xl p-6 text-center space-y-4">
+            <h1 className="text-[18px] font-semibold text-on-surface">Laporan tidak ditemukan</h1>
+            <p className="text-[14px] text-on-surface-variant">
+              Laporan yang Anda cari mungkin sudah dihapus atau ID tidak valid.
+            </p>
             <button
+              type="button"
               onClick={() => router.push('/')}
-              className="text-xs font-semibold text-primary hover:underline"
+              className="btn-step h-10 px-4 rounded-lg bg-primary text-on-primary text-[14px] font-medium"
             >
               Kembali ke Beranda
             </button>
@@ -67,16 +70,16 @@ export default function DetailLaporanPage({
   const isRejected = report.status === 'Ditolak';
 
   const steps = [
-    { label: 'Laporan Diterima', status: 'done', date: formattedDate },
+    { label: 'Laporan diterima', status: 'done', date: formattedDate },
     {
-      label: 'Proses Penanganan',
+      label: 'Proses penanganan',
       status: report.status === 'Proses' || report.status === 'Ditangani' ? 'done' : 'pending',
-      date: report.status !== 'Belum Ditangani' ? 'Status Diperbarui DLH' : '-',
+      date: report.status !== 'Belum Ditangani' ? 'Status diperbarui DLH' : 'Menunggu giliran armada',
     },
     {
-      label: 'Ditangani',
+      label: 'Selesai ditangani',
       status: report.status === 'Ditangani' ? 'done' : 'pending',
-      date: report.status === 'Ditangani' ? 'Selesai Dilaksanakan' : '-',
+      date: report.status === 'Ditangani' ? 'Selesai dilaksanakan di lapangan' : 'Belum selesai',
     },
   ];
 
@@ -92,217 +95,210 @@ export default function DetailLaporanPage({
       : 'bg-error-container text-on-error-container';
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 md:pb-16">
       <Header />
 
-      <main className="pt-20 px-4 max-w-lg mx-auto space-y-4">
-        {/* Top Navigation */}
-        <div className="flex items-center gap-3">
+      <main id="main-content" className="pt-20 md:pt-24 px-4 sm:px-6 max-w-5xl mx-auto space-y-6">
+        {/* Top Header */}
+        <div className="flex items-center gap-3 pb-4 border-b border-outline-variant">
           <button
+            type="button"
             onClick={() => router.back()}
-            className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"
+            className="w-10 h-10 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low flex items-center justify-center text-on-surface transition-colors shrink-0"
+            aria-label="Kembali"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
-          <div>
-            <h1 className="text-lg font-bold text-on-surface">
-              {report.jenis_laporan === 'Gotong Royong' ? 'Detail Permohonan' : 'Detail Laporan'}
+          <div className="min-w-0">
+            <h1 className="text-[20px] sm:text-[24px] font-semibold text-on-surface truncate">
+              {report.jenis_laporan === 'Gotong Royong' ? 'Detail Permohonan Gotong Royong' : 'Detail Laporan'}
             </h1>
-            <p className="text-xs text-on-surface-variant">ID: #{report.id}</p>
+            <p className="num text-[13px] text-on-surface-variant">ID #{report.id}</p>
           </div>
         </div>
 
-        {/* Photo Container */}
-        <div className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30">
-          <div className="relative h-64 w-full">
-            <img
-              src={report.foto_url}
-              alt={report.title}
-              className="w-full h-full object-cover"
-            />
-            <span
-              className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full font-bold shadow-md ${
-                report.urgensi === 'Kritis'
-                  ? 'bg-error text-on-error'
-                  : report.urgensi === 'Sedang'
-                  ? 'bg-tertiary-container text-on-tertiary-container'
-                  : 'bg-primary text-on-primary'
-              }`}
-            >
-              Urgensi: {report.urgensi}
-            </span>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column: Photo & Information */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+              <div className="aspect-[16/10] w-full bg-surface-container-low">
+                <img
+                  src={report.foto_url}
+                  alt={report.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-          <div className="p-4">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span
-                className={`text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${statusBadgeClass}`}
-              >
-                {report.status}
-              </span>
-              <span className="text-xs text-on-surface-variant">{formattedDate}</span>
-            </div>
+              <div className="p-5 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`px-2.5 py-0.5 rounded-md text-[13px] font-medium ${statusBadgeClass}`}>
+                      {report.status}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-md text-[13px] font-medium bg-surface-container-low border border-outline-variant text-on-surface-variant">
+                      Urgensi: {report.urgensi}
+                    </span>
+                  </div>
+                  <span className="num text-[13px] text-on-surface-variant">{formattedDate}</span>
+                </div>
 
-            <h2 className="text-base font-bold text-on-surface mb-2">
-              {report.title}
-            </h2>
-            <p className="text-xs text-on-surface-variant leading-relaxed mb-3">
-              {report.description}
-            </p>
-
-            {report.jenis_laporan === 'Gotong Royong' && (
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                <div className="p-2.5 rounded-xl bg-surface-container-low text-xs">
-                  <p className="text-[10px] text-on-surface-variant font-bold uppercase">Tanggal Rencana</p>
-                  <p className="font-semibold text-on-surface mt-0.5">
-                    {report.tanggal_rencana
-                      ? new Date(report.tanggal_rencana).toLocaleDateString('id-ID', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })
-                      : '-'}
+                <div className="space-y-2">
+                  <h2 className="text-[20px] font-semibold text-on-surface leading-snug">
+                    {report.title}
+                  </h2>
+                  <p className="text-[15px] text-on-surface-variant leading-relaxed">
+                    {report.description}
                   </p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-surface-container-low text-xs">
-                  <p className="text-[10px] text-on-surface-variant font-bold uppercase">Jumlah Peserta</p>
-                  <p className="font-semibold text-on-surface mt-0.5">{report.jumlah_peserta || '-'} orang</p>
+
+                <div className="pt-4 border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px]">
+                  <div>
+                    <p className="text-[12px] text-on-surface-variant font-medium">Lokasi wilayah</p>
+                    <p className="font-medium text-on-surface mt-0.5">
+                      {report.kecamatan}, {report.kelurahan}
+                    </p>
+                  </div>
+                  {report.jenis_laporan === 'Gotong Royong' && (
+                    <>
+                      <div>
+                        <p className="text-[12px] text-on-surface-variant font-medium">Tanggal rencana</p>
+                        <p className="num font-medium text-on-surface mt-0.5">
+                          {report.tanggal_rencana
+                            ? new Date(report.tanggal_rencana).toLocaleDateString('id-ID', {
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric',
+                              })
+                            : '-'}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[12px] text-on-surface-variant font-medium">Estimasi peserta</p>
+                        <p className="num font-medium text-on-surface mt-0.5">
+                          {report.jumlah_peserta || '-'} orang
+                        </p>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
+            </div>
+
+            {/* Foto Bukti Penyelesaian Lapangan (Ditampilkan kepada Pelapor) */}
+            {report.status === 'Ditangani' && report.foto_bukti_petugas && (
+              <div className="bg-surface border border-primary/40 rounded-xl overflow-hidden">
+                <div className="px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-2">
+                  <h3 className="text-[15px] font-semibold text-on-surface">
+                    Bukti penanganan selesai DLH
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container text-[12px] font-medium">
+                    Tuntas ditangani
+                  </span>
+                </div>
+
+                <div className="aspect-[16/10] w-full bg-surface-container-low">
+                  <img
+                    src={report.foto_bukti_petugas}
+                    alt="Foto dokumentasi penyelesaian lapangan DLH"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {report.catatan_petugas && (
+                  <div className="p-5 border-t border-outline-variant">
+                    <p className="text-[13px] font-medium text-on-surface-variant">Catatan petugas DLH</p>
+                    <p className="text-[14px] text-on-surface leading-relaxed mt-1">
+                      {report.catatan_petugas}
+                    </p>
+                  </div>
+                )}
+              </div>
             )}
-
-            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-surface-container-low text-xs text-on-surface">
-              <span className="material-symbols-outlined text-primary">location_on</span>
-              <span className="font-semibold">
-                {report.kecamatan}, {report.kelurahan}
-              </span>
-            </div>
           </div>
-        </div>
 
-        {/* Status Section */}
-        {isAwaitingApproval || isRejected ? (
-          <div
-            className={`rounded-2xl p-4 shadow-sm border flex items-start gap-3 ${
-              isRejected
-                ? 'bg-surface-container-lowest border-outline-variant/30'
-                : 'bg-tertiary-container/30 border-tertiary/20'
-            }`}
-          >
-            <span
-              className={`material-symbols-outlined text-xl ${
-                isRejected ? 'text-on-surface-variant' : 'text-tertiary'
-              }`}
-            >
-              {isRejected ? 'cancel' : 'hourglass_top'}
-            </span>
-            <div>
-              <p className="text-xs font-bold text-on-surface">
-                {isRejected
-                  ? (report.jenis_laporan === 'Gotong Royong' ? 'Permohonan Ditolak' : 'Laporan Ditolak')
-                  : (report.jenis_laporan === 'Gotong Royong' ? 'Menunggu Persetujuan DLH' : 'Menunggu Verifikasi & ACC Admin')}
-              </p>
-              <p className="text-[11px] text-on-surface-variant mt-0.5 leading-relaxed">
-                {isRejected
-                  ? (report.jenis_laporan === 'Gotong Royong'
-                      ? 'Mohon maaf, permohonan gotong royong ini belum dapat disetujui petugas DLH.'
-                      : 'Mohon maaf, laporan pengaduan ini belum dapat disetujui oleh admin DLH.')
-                  : (report.jenis_laporan === 'Gotong Royong'
-                      ? 'Petugas DLH sedang meninjau permohonan gotong royong ini sebelum dijadwalkan.'
-                      : 'Laporan Anda sedang diverifikasi oleh admin DLH sebelum diterbitkan ke publik dan ditindaklanjuti armada.')}
-              </p>
-              {report.catatan_petugas && (
-                <p className="text-[11px] text-on-surface mt-2 p-2 rounded-lg bg-surface-container-low">
-                  {report.catatan_petugas}
-                </p>
-              )}
-            </div>
-          </div>
-        ) : (
-          <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30">
-            <h3 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3.5">
-              Status Penanganan DLH
-            </h3>
-            <div className="space-y-4 relative pl-4 border-l-2 border-outline-variant/40 ml-2">
-              {steps.map((step, idx) => (
-                <div key={idx} className="relative pl-4">
-                  <div
-                    className={`absolute -left-[25px] top-0.5 w-4 h-4 rounded-full border-2 border-surface ${
-                      step.status === 'done'
-                        ? 'bg-primary border-primary'
-                        : 'bg-surface-container-high border-outline'
-                    }`}
-                  ></div>
-                  <p
-                    className={`text-xs font-bold ${
-                      step.status === 'done' ? 'text-on-surface' : 'text-on-surface-variant'
+          {/* Right Column: Progress & Coordinates */}
+          <div className="lg:col-span-5 space-y-6">
+            {isAwaitingApproval || isRejected ? (
+              <div className="bg-surface border border-outline-variant rounded-xl p-5 space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`material-symbols-outlined text-[20px] ${
+                      isRejected ? 'text-on-surface-variant' : 'text-tertiary'
                     }`}
                   >
-                    {step.label}
-                  </p>
-                  <p className="text-[11px] text-on-surface-variant">{step.date}</p>
+                    {isRejected ? 'cancel' : 'hourglass_top'}
+                  </span>
+                  <h3 className="text-[15px] font-semibold text-on-surface">
+                    {isRejected
+                      ? report.jenis_laporan === 'Gotong Royong'
+                        ? 'Permohonan ditolak'
+                        : 'Laporan ditolak'
+                      : report.jenis_laporan === 'Gotong Royong'
+                      ? 'Menunggu persetujuan DLH'
+                      : 'Menunggu verifikasi admin DLH'}
+                  </h3>
                 </div>
-              ))}
-            </div>
-
-            {report.catatan_petugas && (
-              <div className="mt-4 p-3 rounded-xl bg-secondary-container/40 text-xs border border-secondary-container">
-                <p className="font-bold text-on-secondary-container mb-0.5">
-                  Catatan Petugas Kebersihan:
+                <p className="text-[14px] text-on-surface-variant leading-relaxed">
+                  {isRejected
+                    ? report.jenis_laporan === 'Gotong Royong'
+                      ? 'Permohonan gotong royong ini belum dapat disetujui oleh petugas DLH.'
+                      : 'Laporan pengaduan ini belum dapat disetujui oleh admin DLH.'
+                    : report.jenis_laporan === 'Gotong Royong'
+                    ? 'Petugas DLH sedang meninjau permohonan gotong royong ini sebelum dijadwalkan.'
+                    : 'Laporan Anda sedang diverifikasi admin DLH sebelum diterbitkan dan ditindaklanjuti armada.'}
                 </p>
-                <p className="text-on-surface">{report.catatan_petugas}</p>
+                {report.catatan_petugas && (
+                  <div className="pt-3 mt-2 border-t border-outline-variant">
+                    <p className="text-[13px] font-medium text-on-surface-variant">Catatan</p>
+                    <p className="text-[14px] text-on-surface mt-0.5">{report.catatan_petugas}</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="bg-surface border border-outline-variant rounded-xl p-5 space-y-4">
+                <h3 className="text-[15px] font-semibold text-on-surface">Progres penanganan DLH</h3>
+                <div className="space-y-4 relative pl-5 border-l border-outline-variant ml-2">
+                  {steps.map((step, idx) => (
+                    <div key={idx} className="relative pl-3">
+                      <span
+                        className={`absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full ${
+                          step.status === 'done'
+                            ? 'bg-primary'
+                            : 'bg-surface border border-outline'
+                        }`}
+                      />
+                      <p
+                        className={`text-[14px] font-medium ${
+                          step.status === 'done' ? 'text-on-surface' : 'text-on-surface-variant'
+                        }`}
+                      >
+                        {step.label}
+                      </p>
+                      <p className="text-[13px] text-on-surface-variant mt-0.5">{step.date}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {report.catatan_petugas && !(report.status === 'Ditangani' && report.foto_bukti_petugas) && (
+                  <div className="pt-3 border-t border-outline-variant">
+                    <p className="text-[13px] font-medium text-on-surface-variant">Catatan petugas kebersihan</p>
+                    <p className="text-[14px] text-on-surface mt-1">{report.catatan_petugas}</p>
+                  </div>
+                )}
               </div>
             )}
-          </div>
-        )}
 
-        {/* Foto Bukti Penyelesaian Lapangan (Ditampilkan kepada Pelapor) */}
-        {report.status === 'Ditangani' && report.foto_bukti_petugas && (
-          <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-emerald-500/30 bg-emerald-50/20 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-emerald-600 text-xl">verified</span>
-                <h3 className="text-sm font-bold text-on-surface">
-                  Bukti Penanganan Selesai DLH
-                </h3>
+            {/* Map Location */}
+            <div className="bg-surface border border-outline-variant rounded-xl p-5 space-y-3">
+              <h3 className="text-[15px] font-semibold text-on-surface">Titik lokasi peta</h3>
+              <div className="h-56 rounded-lg overflow-hidden border border-outline-variant">
+                <EcoMap reports={[report]} center={[report.latitude, report.longitude]} />
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                Tuntas Ditangani
-              </span>
-            </div>
-
-            <div className="relative rounded-xl overflow-hidden border border-outline-variant/30 h-56 bg-surface-container-low">
-              <img
-                src={report.foto_bukti_petugas}
-                alt="Foto Bukti Penanganan Selesai"
-                className="w-full h-full object-cover"
-              />
-              <span className="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-black/70 text-white text-[10px] font-semibold backdrop-blur-xs flex items-center gap-1">
-                <span className="material-symbols-outlined text-[12px]">photo_camera</span>
-                Foto Dokumentasi Lapangan Petugas
-              </span>
-            </div>
-
-            {report.catatan_petugas && (
-              <div className="p-3 rounded-xl bg-surface-container-low text-xs border border-outline-variant/20">
-                <p className="font-bold text-on-surface mb-0.5">Catatan Penyelesaian DLH:</p>
-                <p className="text-on-surface-variant leading-relaxed">{report.catatan_petugas}</p>
+              <div className="num flex items-center justify-between text-[13px] text-on-surface-variant pt-1">
+                <span>Lat {report.latitude.toFixed(6)}</span>
+                <span>Lng {report.longitude.toFixed(6)}</span>
               </div>
-            )}
-          </div>
-        )}
-
-        {/* Map Preview */}
-        <div className="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/30 space-y-2">
-          <h3 className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-            Koordinat Peta
-          </h3>
-          <div className="h-44 rounded-xl overflow-hidden">
-            <EcoMap reports={[report]} center={[report.latitude, report.longitude]} />
-          </div>
-          <div className="flex items-center justify-between text-xs text-on-surface-variant font-mono pt-1">
-            <span>Lat: {report.latitude}</span>
-            <span>Long: {report.longitude}</span>
+            </div>
           </div>
         </div>
       </main>
