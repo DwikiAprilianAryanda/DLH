@@ -9,6 +9,10 @@ import { hariIniWita, parseTanggal, rentangBulan } from '@/lib/waktu';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  if (!requireRole('admin')) {
+    return NextResponse.json({ error: 'Akses ditolak' }, { status: 403 });
+  }
+
   try {
     const dbArmada = await prisma.armada.findMany({
       orderBy: [{ created_at: 'asc' }, { id: 'asc' }],

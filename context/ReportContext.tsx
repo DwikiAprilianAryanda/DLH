@@ -47,8 +47,16 @@ export function ReportProvider({ children }: { children: ReactNode }) {
   };
 
   const fetchArmada = async () => {
+    if (!user || user.role !== 'admin') {
+      setArmada([]);
+      return;
+    }
     try {
       const res = await fetch('/api/armada');
+      if (!res.ok) {
+        setArmada([]);
+        return;
+      }
       const data = await res.json();
       if (Array.isArray(data)) {
         setArmada(data);
